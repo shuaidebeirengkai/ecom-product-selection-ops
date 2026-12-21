@@ -29,6 +29,12 @@
 - 专利工具：ae_google_patent_search、ae_patent_search_by_keyword、ae_patent_search_by_image（图片查外观，309积分较贵）、ae_qcc_get_trademark_info/patent_info。
 - 客单价估算：蝉妈妈"销售额指数÷销量指数"，但"蝉选佣金比例"部分解析异常（出现222%）需剔除。
 
+## 1688-cli（GitHub 开源项目 2026-12 新发现，补取数短板）
+
+- 项目：superjack2050/1688-cli（175★，npm 包 `1688-cli`，Node/TypeScript），源码已下载到工作区 `github-learning/1688-cli-main/`。
+- 核心命令：`1688 search "关键词"`、`1688 research 词1 词2 --csv`（多关键词带评分数据集）、`1688 image-search ./图.jpg`（**以图搜货**，解决用户搜不到商品图痛点）、`1688 supplier search/inspect`（供应商信任信号：工厂身份/经营年限/复购率/响应率）。
+- 价值：补 mtop 接口被 RGV587 风控的短板；补"选品必附真实商品图 + 供应商核实"交付。涉及登录态/cookie 需用户本人授权，只读采集优先。详见 [09-github-learned-methods.md](09-github-learned-methods.md)。
+
 ## 网页数据抓取（已装技能 web-data-extraction）
 
 - 通用方法层：被拦6层判定 + 换路阶梯 Wayback/archive.today/Jina/API/Scrapling/可见Chrome+CDP，13条硬坑。

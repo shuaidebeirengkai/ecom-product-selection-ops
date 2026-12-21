@@ -84,6 +84,7 @@ agent_created: true
 | [06-image-production.md](references/06-image-production.md) | 上新图、主图、图片合规、刻度避坑 |
 | [07-report-standards.md](references/07-report-standards.md) | 生成 HTML 决策报表、一页总结、来源标注 |
 | [08-data-sources.md](references/08-data-sources.md) | 取数渠道、1688 采集、风控规避、已装技能 |
+| [09-github-learned-methods.md](references/09-github-learned-methods.md) | GitHub 开源项目吸收的量化方法：关键词树/蓝海量化、需求四分法、评论痛点5分类、趋势权重、数据血缘、市场空白、1688-cli 以图搜货 |
 
 ### scripts/（可执行，无需加载进上下文）
 
