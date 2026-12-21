@@ -26,6 +26,7 @@ agent_created: true
 根据用户当前意图选择入口：
 
 - **用户发来商品图片问"能不能做"** → 走 [图片分析工作流](references/01-redlines-and-ip.md#用户发商品图片时的-5-步分析工作流)：识图 → 过否决清单 → 联网取数 → 给结论。**先分清是不是同一个品，别顺着默认。**
+- **用户说"B端 / 源头厂 / 我有工厂 / 批发 / 印刷包装类目 / 能核算成本价"** → 走 [B端源头厂打法](references/10-b2b-source-factory.md)，**不要套 C 端六维**。B端拼复购/定制壁垒/账期/源头成本，用印刷报价公式和账期红线。
 - **用户说"帮我选品 / 选N个商品 / 换平台选"** → 走 [完整选品流程](#完整选品流程六步)。
 - **用户问"这个品会不会侵权"** → 走 [IP 排查三重筛查](references/01-redlines-and-ip.md)。
 - **用户问"算利润 / 会不会亏 / 运费算了吗"** → 走 [成本核算](references/02-cost-model.md)，务必两段运费分开算 + 抛货体积重。
@@ -85,6 +86,7 @@ agent_created: true
 | [07-report-standards.md](references/07-report-standards.md) | 生成 HTML 决策报表、一页总结、来源标注 |
 | [08-data-sources.md](references/08-data-sources.md) | 取数渠道、1688 采集、风控规避、已装技能 |
 | [09-github-learned-methods.md](references/09-github-learned-methods.md) | GitHub 开源项目吸收的量化方法：关键词树/蓝海量化、需求四分法、评论痛点5分类、趋势权重、数据血缘、市场空白、1688-cli 以图搜货 |
+| [10-b2b-source-factory.md](references/10-b2b-source-factory.md) | **B端源头厂打法**：C/B端逻辑对照、B端六维评分、印刷报价成本公式、账期生死线、B端专属红线、落地五步。用户有工厂/做批发时用 |
 
 ### scripts/（可执行，无需加载进上下文）
 
