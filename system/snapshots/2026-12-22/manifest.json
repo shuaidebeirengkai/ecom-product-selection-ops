@@ -1,0 +1,12 @@
+{
+  "captured_at": "2026-12-22 15:20",
+  "rule": "关键页面存 HTML/截图 + URL + 抓取时间 + SHA256；外部页面反爬时须标注未存档",
+  "files": [
+    {
+      "file": "EV-20261222-001_audit_v1.0.html",
+      "sha256": "465C612FF90CF3F6B36E88D1A7D2CAF7B5CD691AFF422487BB832E64A361E111",
+      "bytes": 57438
+    }
+  ],
+  "pending_external": []
+}
