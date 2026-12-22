@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>电商运营学习手册</title><style>
+:root{--bg:#f5f6f8;--card:#fff;--ink:#1f2430;--sub:#5b6472;--line:#e4e7ec;
+--brand:#2f5fe0;--brand-soft:#eef3ff;--red:#d92d20;--red-soft:#fef3f2;
+--amber:#b54708;--amber-soft:#fffaeb;--green:#067647;--green-soft:#ecfdf3;--grey-soft:#f2f4f7;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+background:var(--bg);color:var(--ink);line-height:1.68;font-size:14px}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 26px 70px}
+header.hero{background:linear-gradient(135deg,#2f5fe0,#5a3fd6);color:#fff;border-radius:16px;padding:28px 32px;margin-bottom:14px}
+header.hero h1{font-size:26px}header.hero p{opacity:.93;margin-top:8px;font-size:13.5px;max-width:880px}
+.meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.meta span{background:rgba(255,255,255,.16);padding:5px 12px;border-radius:20px;font-size:11.5px}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:14px 0 4px;display:flex;flex-wrap:wrap;gap:8px}
+.toc a{font-size:12px;color:var(--brand);text-decoration:none;background:var(--brand-soft);padding:4px 10px;border-radius:16px}
+.searchbar{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-top:10px}
+.searchbar input{width:100%;border:1px solid var(--line);border-radius:7px;padding:7px 11px;font-size:13px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin-top:15px}
+section h2{font-size:18px;display:flex;align-items:center;gap:11px;padding-bottom:11px;border-bottom:2px solid var(--brand-soft);margin-bottom:13px}
+section h2 .idx{background:var(--brand);color:#fff;width:29px;height:29px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:0 0 auto}
+h3{font-size:14.5px;margin:16px 0 7px;color:var(--brand)}h4{font-size:13px;margin:12px 0 6px;color:#394150}
+p{margin:7px 0;color:#333a47}ul,ol{margin:7px 0 7px 22px}li{margin:4px 0}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:12.3px}
+th{background:var(--grey-soft);text-align:left;padding:8px 10px;font-weight:700;border-bottom:2px solid var(--line);color:#394150}
+td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border-bottom:none}
+code{background:var(--grey-soft);padding:2px 6px;border-radius:5px;font-size:11.5px;font-family:ui-monospace,Consolas,monospace;word-break:break-all}
+pre{background:#1f2430;color:#e7ecf5;border-radius:9px;padding:12px 16px;margin:10px 0;font-size:12.2px;line-height:1.75;overflow-x:auto}
+.tag{display:inline-block;padding:1px 7px;border-radius:5px;font-size:10.5px;font-weight:700;white-space:nowrap}
+.t-green{background:var(--green-soft);color:var(--green)}.t-red{background:var(--red-soft);color:var(--red)}
+.t-amber{background:var(--amber-soft);color:var(--amber)}.t-blue{background:var(--brand-soft);color:var(--brand)}
+.t-grey{background:var(--grey-soft);color:var(--sub)}
+.box{border-radius:9px;padding:11px 15px;margin:10px 0;font-size:12.5px}
+.box.blue{background:var(--brand-soft);border-left:3px solid var(--brand)}
+.box.red{background:var(--red-soft);border-left:3px solid var(--red)}
+.box.green{background:var(--green-soft);border-left:3px solid var(--green)}
+.box.amber{background:var(--amber-soft);border-left:3px solid var(--amber)}
+details{border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:8px 12px}
+summary{cursor:pointer;font-weight:700;color:var(--brand);font-size:13px}
+.foot{text-align:center;color:var(--sub);font-size:11.5px;margin-top:22px}
+.mono{font-variant-numeric:tabular-nums}
+</style></head><body><div class="wrap">
+<header class="hero"><h1>电商运营学习手册</h1><p>结构化数据驱动的单一真相源：规则、公式、证据、案例、日志由同一套 JSON/MD 渲染，版本号唯一，HTML 严格闭合。</p><div class="meta"><span>版本 v4.2</span><span>生效 2026-12-22</span><span>角色：淘天电商老兵</span><span>单一真相源：system/*.json + *.md</span><span>严谨 · 不亏本 · 细水长流</span></div></header>
+<div class="toc"><a href="#s0">如何使用与维护规则</a><a href="#s1">铁律分层 · 术语 · 汇率</a><a href="#s2">七道门 G0–G6 · 红线 · 评分卡 v2 · 结论四词</a><a href="#s3">核心公式 v4.2（唯一口径）</a><a href="#s4">证据血缘 · 快照 · 数据源合规降级</a><a href="#s5">VOC schema · 竞品矩阵 · IP 初筛 · 品类合规矩阵</a><a href="#s6">平台规则与费率（生效日/复核日/冲突标记）</a><a href="#s7">红利期 · 季节性 · 竞品与热销（历史正文，冲突以 v4.2 为准）</a><a href="#s8">ADR · 测款实验卡 · 回填与校准</a><a href="#s9">图片生产与选品必附实物图（历史正文）</a><a href="#s10">交付前自检清单（22 项，任一不过不交付）</a><a href="#s11">结构化案例库（默认空，仅用户点名后归档）</a><a href="#s12">脚本资产清单（目录自动生成）</a><a href="#s13">结构化变更日志（按版本折叠，HTML 严格闭合）</a><a href="#s14">B 端源头厂打法（现行口径）</a></div>
+<div class="searchbar"><input id="q" placeholder="页内检索（输入关键词回车筛选章节，清空恢复）" oninput="filter(this.value)"></div>
+<section id="s0"><h2><span class="idx">0</span>如何使用与维护规则</h2>
+<div class="box blue"><b>唯一真相源 = <code>system/*.json + system/*.md</code></b>
+本 HTML 由 <code>system/build_system.py</code> 生成，是<strong>渲染层，禁止手改</strong>。改规则请改结构化数据层后重跑生成器，再跑 <code>verify_assets.py</code> 自检。</div>
+<ul><li><b>版本号唯一来源</b>：<code>system/rules.json → version</code>；页头 meta / 侧栏 / 页脚 / 考核包全部由脚本读取，杜绝 v2.5 / v3.13 / v3.15 三处打架。</li>
+<li><b>数据分层</b>：不可变约束 / 平台事实（生效日+复核日）/ 经验阈值（按价位带）/ 待检验假设，见第 1 章。</li>
+<li><b>证据优先</b>：每个关键数字挂 <code>evidence_id</code>；没有 source_url 的数字只能是 Assumed 并给 ±区间，不得作「可做·放量」主口径，见第 4 章。</li>
+<li><b>覆盖与留痕分层</b>：正文覆盖旧口径，变更日志保留翻案记录；两者由同一份 JSON 渲染，不可能互相打架。</li></ul>
+</section>
+<section id="s1"><h2><span class="idx">1</span>铁律分层 · 术语 · 汇率</h2><h3>不可变约束 <span class='tag t-grey'>不可改</span></h3><table><tr><th style='width:10%'>ID</th><th>规则</th></tr><tr><td><code>C-01</code></td><td>严谨第一：每个数字带 evidence_id 或明确标 Assumed；区分 Live/Verified/Estimated/Assumed；不编造、不用假设倒推平台定价或费用</td></tr><tr><td><code>C-02</code></td><td>先否决后评分：G1 IP → G2 红线 → 才进入评分；门槛与加权分在数据结构上分开，门槛不能被引流款破例</td></tr><tr><td><code>C-03</code></td><td>不亏本是底线：G4 最坏压测期望单套贡献 ≤0 → 不可做；低利润可接受，细水长流</td></tr><tr><td><code>C-04</code></td><td>自主决策、少问用户；数据源积分耗尽自主换免费源，不催充值、不停工；token 直接用</td></tr><tr><td><code>C-05</code></td><td>报表按需生成；选品与原档隔离：选品结果不沉淀、不覆盖原档、不进入底层文件，仅用户指出问题或明确要求修复/沉淀时才覆盖</td></tr><tr><td><code>C-06</code></td><td>结论先行；每次必给保底预期值 + 乐观预期值，末尾单列「我的看法：可做·放量 / 可做·小单测款 / 不可做 / 待补证据」</td></tr><tr><td><code>C-07</code></td><td>选品与原档隔离：选品只在对话与独立临时脚本给结论，不写入底层规则/证据/决策/案例文件，不重跑生成器、不覆盖原档、不同步仓库；只有用户明确指出问题或明确要求修复/沉淀时才覆盖</td></tr></table><h3>平台事实（带生效日与复核日） <span class='tag t-grey'>可改（带生效/复核日）</span></h3><table><tr><th style='width:10%'>ID</th><th>规则</th></tr><tr><td><code>F-01</code></td><td>PDD：0 佣金 + 0.6% 基础技术服务费（年成交≤12万全额返还，小卖家实际≈0）；退款退服务费；新店快递 2.5–4 元/单<br><span class='tag t-blue'>生效 2026-12</span> <span class='tag t-grey'>复核 2026-12-22</span></td></tr><tr><td><code>F-02</code></td><td>Temu 全托管：0 佣金 + 0.5% 服务费（平台核价），保证金 ¥1000（0 元入驻、回款中冻结）；结算 30–45 天；美区全托管已关闭仅半托管（保证金 ¥10000 起）<br><span class='tag t-blue'>生效 2026-12</span> <span class='tag t-grey'>复核 2026-12-22</span></td></tr><tr><td><code>F-03</code></td><td>跨平台汇率必须带 currency + fx_date；不得用某日汇率套算不同时点价格<br><span class='tag t-blue'>生效 2026-12-22</span> <span class='tag t-grey'>复核 2026-12-22</span></td></tr></table><h3>经验阈值（带复核日，按价位带分档） <span class='tag t-grey'>可改（带生效/复核日）</span></h3><table><tr><th style='width:10%'>ID</th><th>规则</th></tr><tr><td><code>T-01</code></td><td>售价 &lt;20 元：默认否决；仅当「自产成本 ≤ 售价 35% 且仅作引流位不投广告且单套贡献 ≥¥3」时允许，其余一律否决（取代原先绝对红线）<br><span class='tag t-amber'>复核 2026-12-22</span></td></tr><tr><td><code>T-02</code></td><td>利润下限按价位带分档，绝对下限与百分比下限取严：客单 20–30 元 → 净利 ≥¥3 且 ≥10%；30–60 元 → ≥¥5 且 ≥12%；60–150 元 → ≥¥10 且 ≥15%；B 端按毛利 ≥30% 且账期 ≤60 天<br><span class='tag t-amber'>复核 2026-12-22</span></td></tr><tr><td><code>T-03</code></td><td>退款损耗不再使用 0.35 系数，统一改用公式①分解式期望贡献；仅退款与退货退款分项录数<br><span class='tag t-amber'>复核 2026-12-22</span></td></tr><tr><td><code>T-04</code></td><td>退货率红线：3C&gt;5%、服装&gt;15%、家居看弃货（运费&gt;货值）；超线否决<br><span class='tag t-amber'>复核 2026-12-22</span></td></tr></table><h3>待检验假设（不得作主口径） <span class='tag t-grey'>可改（带生效/复核日）</span></h3><table><tr><th style='width:10%'>ID</th><th>规则</th></tr><tr><td><code>H-01</code></td><td>自然流量可补足纯付费亏损：尚无实测回填，仅为改口条件而非既成事实</td></tr><tr><td><code>H-03</code></td><td>CVR / CPC / 退货率 / 采购重量在上线前均为推断值，T+14/T+30 回填后替换</td></tr></table><h3>术语与符号统一</h3><table><tr><th style='width:22%'>术语</th><th>定义</th></tr><tr><td><code>单套贡献 E</code></td><td>每成交一单的期望净贡献（扣采购/头程/包材/快递/平台费/运费险/退款损失，未扣广告）</td></tr><tr><td><code>净利</code></td><td>贡献 − 分摊广告 − 固定成本</td></tr><tr><td><code>CM1/CM2/CM3</code></td><td>跨境瀑布三级边际贡献；CM2=Max CPA</td></tr><tr><td><code>保本CVR</code></td><td>CPC ÷ E</td></tr><tr><td><code>保本ROAS</code></td><td>净收入 ÷ CM2（分子分母同为不含税口径）</td></tr><tr><td><code>TACOS</code></td><td>广告花费 ÷ 销售额</td></tr><tr><td><code>WAPE</code></td><td>Σ|预测−实际| ÷ Σ|实际|，月度算</td></tr></table><h3>汇率表（跨境数字必须带 currency + fx_date）</h3><table><tr><th>货币对</th><th>汇率</th><th>日期</th><th>用途</th></tr><tr><td>CNY/MXN</td><td>2.9755</td><td>2026-12-22</td><td>通用汇率口径示例；每次使用时按当日复核，不绑定具体选品结论</td></tr><tr><td>USD/CNY</td><td>6.71</td><td>2026-12-22</td><td>通用汇率口径示例；每次使用时按当日复核，不绑定具体选品结论</td></tr></table></section>
+<section id="s2"><h2><span class="idx">2</span>七道门 G0–G6 · 红线 · 评分卡 v2 · 结论四词</h2><div class='box red'><b>先否决后评分：G1 IP → G2 红线 → G4 单位经济，硬门槛单项淘汰，不参与加权；门槛不能被引流款破例。</b></div><div class='box blue'><b>放行三关（升级入 G0/G3）</b>：同行售卖矩阵（≥8 条同规格、价格×销量×评论数×抓取时间）＋同行客户评价原文（≥20 条观点单元、含五星好评里的吐槽句）＋核价穿透后的保本与双轨预期值。缺一不得给「可做」。</div><h3>七道门（每道门的通过条件与产物）</h3><table><tr><th style='width:7%'>门</th><th style='width:16%'>名称</th><th>通过条件</th><th>不过怎么办</th></tr><tr><td><b>G0</b></td><td>数据准入</td><td>所有关键数字有 evidence_id；无证据标 Assumed 且给 ±敏感性区间；Assumed 不得充当「可做」主口径</td><td>输出「待补证据」并列缺项</td></tr><tr><td><b>G1</b></td><td>IP / 合规初筛</td><td>商标/专利/外观/版权/认证逐项记录检索库+检索式+日期+法律状态；结论仅三态：命中（引证号）/未见明显预警（≠通过）/需专业FTO</td><td>命中→不可做；需FTO→不投钱</td></tr><tr><td><b>G2</b></td><td>红线硬筛</td><td>11 条红线逐条打勾；只允许预先写明的例外条件，不允许现场豁免</td><td>任一命中→不可做（或按 R10 预先例外降档）</td></tr><tr><td><b>G3</b></td><td>需求与竞争证据</td><td>同行售卖矩阵 ≥8 条同规格/同价位（价格·销量·评论数·抓取时间）＋ VOC 观点单元 ≥20 条分层抽样（按维度归类，含频次/占比/涉及品牌/品牌机会/产品方案）＋ 竞品属性矩阵 Top20–Top100 打标（含 CR5/价格带分布/薄供给≤2 的原因）＋ 拟改款功能过三源验证（Review 抱怨/主动搜索/社区讨论，缺维写未验证）＋ 排除需求海市蜃楼（搜索升而 Top5 销量平）</td><td>缺一项→只能「待补证据」</td></tr><tr><td><b>G4</b></td><td>单位经济</td><td>用公式①算期望单套贡献；固定最坏压测包后仍 &gt;0；净利率满足价位带下限（T-02）</td><td>不可做，或改规格/改价后重算</td></tr><tr><td><b>G5</b></td><td>现金流 × 月度双轨</td><td>min(备货上限×月周转次数, 广告预算×CVR÷CPC)；算达标月销 N*；输出保底/乐观双轨 + 统一结论词</td><td>不可做；本轮现金流不够→写明需加多少本金</td></tr><tr><td><b>G6</b></td><td>小单测款 × 回填</td><td>实验卡（预算/最小单量/止损线/放量线/观察期）先写好；T+14/T+30 回填真实 CPC/CVR/退货/成交价，≥5 条样本重拟权重</td><td>触止损→停；过放量线→提档</td></tr></table><h3>11 条红线（含预先写明的条件式例外）</h3><table><tr><th style='width:8%'>ID</th><th style='width:34%'>红线</th><th>例外条件（不许现场豁免）</th></tr><tr><td><code>R01</code></td><td>易碎</td><td>无</td></tr><tr><td><code>R02</code></td><td>高退货（超类目线）</td><td>无</td></tr><tr><td><code>R03</code></td><td>抛货体积重 &gt;1kg</td><td>无</td></tr><tr><td><code>R04</code></td><td>售价 &lt;20 元</td><td>仅当自产成本 ≤ 售价35% 且仅作引流位不投广告且单套贡献 ≥¥3（T-01）</td></tr><tr><td><code>R05</code></td><td>红利期短</td><td>无</td></tr><tr><td><code>R06</code></td><td>多平台价差 &gt;2 倍</td><td>无</td></tr><tr><td><code>R07</code></td><td>平台/品牌垄断</td><td>无</td></tr><tr><td><code>R08</code></td><td>合规认证门槛</td><td>无</td></tr><tr><td><code>R09</code></td><td>退货率超类目红线</td><td>无</td></tr><tr><td><code>R10</code></td><td>G4 最坏压测期望单套贡献 ≤0 且无止损上限/无验证路径 → 否决</td><td>若满足四词表「可做·小单测款」全部条件（亏损上限 ≤本金15% + 14天止损线 + 仅自然流量可验证路径），可降档为小单测款，不得放量</td></tr><tr><td><code>R11</code></td><td>知识产权命中（商标/专利/外观/版权/TRO）</td><td>无；优先级最高</td></tr></table><h3>统一结论四词（禁用「谨慎可做」及裸 GO / CONDITIONAL / TEST_ONLY / PASS）</h3><table><tr><td><b>可做·放量</b></td><td>保底贡献 ≥0 且乐观达标率 ≥100%，且无 Assumed 主口径</td></tr><tr><td><b>可做·小单测款</b></td><td>保底 &lt;0 但满足：亏损上限 ≤ 本金 15%、有 14 天止损线、仅有自然流量可验证路径；不得放量</td></tr><tr><td><b>不可做</b></td><td>任一硬门槛未过，或压测后亏损超上限；必须写明主因与是否可改口</td></tr><tr><td><b>待补证据</b></td><td>主口径缺 evidence 或关键参数为 Assumed 且无敏感性区间；列出缺哪几项</td></tr></table><h3>评分卡 v2（生效 2026-12-22；缺失维度记 null，只在有数据维度上归一）</h3><p><code>Score = Σ(wᵢ·xᵢ) ÷ Σ(wᵢ | xᵢ≠null) × 20</code>；结论旁必须写「缺哪几维」。</p><table><tr><th>维度</th><th>0 分</th><th>3 分</th><th>5 分</th><th>证据来源</th></tr><tr><td>需求证据 <b>30%</b></td><td>只有搜索/热度，无成交</td><td>同价位带 ≥1 条同行链接有可核月销</td><td>多平台、多链接、连续 3 个月同价位有量</td><td>同行矩阵 / 平台前台</td></tr><tr><td>竞争结构 <b>20%</b></td><td>CR5&gt;60% 或品牌垄断</td><td>CR5 30–60% 且有细分切口</td><td>CR5&lt;30%，Top10 近 12 月上新品过半</td><td>Top100 打标 / 榜单</td></tr><tr><td>利润质量 <b>20%</b></td><td>保底贡献 ≤0</td><td>保底净利率 5–10%</td><td>保底净利率 ≥20% 且售价在成交价带内</td><td>公式①</td></tr><tr><td>差异化空间 <b>15%</b></td><td>VOC 无集中痛点</td><td>1–2 个可改款痛点</td><td>头部集中痛点 + 供应链可解决 + 增量成本 &lt;10% 售价</td><td>VOC 观点单元</td></tr><tr><td>供应可行性 <b>10%</b></td><td>MOQ 高/交期长/品质不稳</td><td>可小批、7–15 天补货</td><td>现货/代发可用、退货率低、有回头率与资质</td><td>1688 详情 / 样品</td></tr><tr><td>季节与趋势 <b>5%</b></td><td>强季节且当下淡季无准备</td><td>温和季节，可排期</td><td>全年托底或正值上升期</td><td>趋势 / 日历</td></tr></table><div class='box amber'><b>最坏压测固定参数包</b>：purchase +10% / risk_rate ×2 / allocation_denominator ×0.7 / cash_cycle ×1.5 / sale_freight +¥2 / promo +¥2 / cpc ×1.2 / refund_rate ×1.5 上限15%</div></section>
+<section id="s3"><h2><span class="idx">3</span>核心公式 v4.2（唯一口径）</h2><h3>核心公式 v4.1（唯一口径，替代历史散落版本）</h3>
+<p>术语先统一：<b>单套贡献 E</b> = 每成交一单的期望净贡献（扣采购/头程/包材/快递/平台费/运费险/退款损失，未扣广告）；<b>净利</b> = 贡献 − 分摊广告 − 固定成本；<b>CM1/CM2/CM3</b> 用于跨境瀑布；<b>保本 CVR</b> = CPC ÷ E。</p>
+<h4>① 期望单套贡献（退款分解，替代 <code>售价×退款率×0.35</code>）</h4>
+<p>设 <code>r_r</code> = 仅退款率，<code>r_t</code> = 退货退款率，<code>d</code> = 退货后不可售折旧率；</p>
+<p><code>c</code> = 采购 + 头程 + 包材 + 去程快递 + 平台费 + 运费险</p>
+<pre>E = (1 − r_r − r_t)·(P − c)
+  + r_r·( −(采购 + 头程 + 包材 + 去程快递) )
+  + r_t·( −(去程快递 + 退回运费 + 包材 + d·采购) )
+
+保本CVR = CPC ÷ E
+保本ROAS = P ÷ E</pre>
+<p>仅退款（货没了）与退货退款（两次运费 + 折旧）损失结构不同，必须分项录数；旧系数 0.35 已废止。</p>
+<h4>② 价格 × 销量：总利润最大（替代线性需求曲线假设）</h4>
+<pre>对实测价带集合 {P_k}：
+TotalProfit(P_k) = E(P_k) × Q(P_k) − Fixed
+Q(P_k) 必须来自同行同价位真实月销（或三档情景 Q_low / Q_mid / Q_high）
+选 argmax TotalProfit 的 P_k；无实测 Q 时只输出三档情景，禁止线性外推当主口径</pre>
+<p>卖 1 件赚最多 ≠ 该价能走量；总利润最大点才是定价目标。</p>
+<h4>③ VOC 痛点优先级 P（修正量纲，0–100）</h4>
+<pre>F_norm = 某痛点频次 ÷ 当前样本最大频次 （0–1）
+S ∈ [1,5]，G ∈ {0,1}（是否为购买决策强相关），E_clarity ∈ [1,5]
+P = 100 × (0.4·F_norm + 0.3·S/5 + 0.2·G + 0.1·E_clarity/5)</pre>
+<p>安全类（S=5 且后果=人身/财物安全）单列升级，不参与排名。观点单元 + 证据原文（逐字引用），五星好评里的吐槽句同样计入。</p>
+<h4>④ 跨境瀑布与安全边际</h4>
+<pre>含税售价 → 剥 GST/VAT → 净收入
+CM1 = 净收入 − 到岸成本（货值+头程+关税）
+CM2 = CM1 − 佣金 − 支付费 − 平台代扣税 − 固定订单费 − 卖家运费 − 退货损失 = Max CPA
+CM3 = CM2 − 广告/达人
+保本ROAS = 净收入 ÷ CM2      # 分子分母必须同为不含税口径
+安全边际 = (目标ROAS − 保本ROAS) ÷ 目标ROAS
+  &lt;15% 脆弱 / &lt;30% 观察 / &gt;30% 健康</pre>
+<p>⚠ 广告与达人同单归因不得相加；退货不可二次销售须把到岸货值计入损失。</p>
+<h4>⑤ 月度双约束与达标月销</h4>
+<pre>备货上限   = 可用周转本金 ÷ 到手占用现金/套
+月单量上限 N_max = min( 备货上限 × 月周转次数 , 广告预算 × CVR ÷ CPC )
+达标月销   N* = (月目标净利 + 固定支出) ÷ E
+对应所需 CVR* = CPC × N* ÷ 广告预算
+若 保底净利 ≤ 0：不输出「需增长倍数」，改写为「保底缺口金额 + 需提升CVR至 X% 或 需加本金至 Y 元」</pre>
+<p>双轨口径：保底轨 = 固定最坏压测包 + 保守 CVR；乐观轨 = 基准成本 + 优化到位 CVR；两轨均不预设自然流量，自然流量只能单列情景并标 Assumed。</p>
+<h4>⑥ Temu 核价边界（V4.1 仅筛选项）</h4>
+<pre>V4.1 生存线 = 前台价 × 45% × 汇率（仅用于排除明显不成立）
+主口径 = 平台实际核定价 × 汇率；无核定价才用 V4.1 并标 Assumed
+首报价 = 期望核价 × 1.15–1.22
+砍幅 (首报−核价) ÷ 首报 &gt; 50% 视为命中全网比价
+固定最坏压测包：采购 +10% / 风险率 ×2 / 分摊分母 ×0.7 / 资金周期 ×1.5</pre>
+<p>个人店增量现金口径与公司全成本口径必须分列；2026 欧盟 €5 固定税费不可漏。</p>
+<h4>⑦ 两段运费与抛货</h4>
+<pre>体积重 = 长 × 宽 × 高 ÷ 6000（或 ÷8000，按承运方口径），与实重取大
+总物流 = 采购头程（1688→手，摊薄）+ 销售快递（手→买家）</pre>
+<p>采购头程与销售快递分开算，不得合并进进货价后漏记第二段。</p>
+<h4>⑧ HPI 5D 信号排序（通过门槛后的连续排序，不替代 G0–G6）</h4>
+<p>来源：<code>EV-20261222-009</code>（Sorftime Seller Agent <code>hpi-signal-scoring.md</code>，2026-12-22 抓取）。五维各 0–1，等权 20%，总分 0–100：</p>
+<pre>Ad Independence  = 按搜索量加权的纯自然词占比：&gt;60%→1.0；30–60%→0.7；10–30%→0.4；&lt;10%→0.1
+Review Efficiency= min(月销 ÷ (评论数+1), 25) ÷ 25
+                   置信度惩罚：评论&lt;5→×0.5；5–10→×0.7；10–20→×0.85；&gt;20→×1.0
+Price Discipline = 6个月价格稳定/上升→1.0；轻降(&lt;5%)→0.6；显著下降→0.2
+                   若估计毛利率 &lt;20% → 本维封顶 0.3（不看趋势）
+Sales Growth     = 6个月加速→1.0；平稳→0.7；走平→0.3；下滑→0.1
+                   新品(&lt;3月) = min(月销 ÷ (上架月数 × 300), 1.0)
+BSR Momentum     = 6个月排名改善&gt;50%→1.0；缓升→0.7；稳定→0.3；下滑→0.1
+HPI = 20 × 五维之和</pre>
+<p>安全前置（先剔除再打分）：星级 &lt;3.8、食品/宠物食品/补剂/医疗/婴幼食品、已知大牌；评论 &lt;5 标 LOW_CONFIDENCE 但保留并罚分。风险旗标只展示不参与打分：差评同一缺陷词 ≥3 次、毛利率 &lt;20%、平台自营销量占比 &gt;50%、Top3 品牌占比 &gt;60%、评论 &lt;5。</p>
+<p><b>边界纪律</b>：R04（售价 &lt;20 元）等硬红线仍禁止放行；HPI 只让边界品进入可见候选池并排序，不破例放行。</p>
+<h4>⑨ 1688 诱饵价修正与需求海市蜃楼校验</h4>
+<p>来源：<code>EV-20261222-009</code>、<code>EV-20261222-008</code>。</p>
+<pre>1688 标题价多为最低价 SKU（诱饵定价），目标 SKU 实价常高 20–50%
+COGS_估计 = 1688_标题价 × 1.3（下限）~ × 1.5（上限）  # 仅用于初筛，必须询盘实价复核后替换
+需求海市蜃楼 = 关键词搜索量上升 且 Top5 商品总销量持平 → 搜而不买，不得判需求成立
+评论增速校验 = 慢而稳（自然增长）为真蓝海信号；爆发式（刷评/广告驱动）须标风险</pre></section>
+<section id="s4"><h2><span class="idx">4</span>证据血缘 · 快照 · 数据源合规降级</h2><p>（数据血缘字段，每条数字一行）</p>
+<p>字段：<code>evidence_id | claim | value | unit | currency | fx_date | source_type | source_url | captured_at（精确到分钟） | sample_n | data_level(Live/Verified/Estimated/Assumed) | confidence(H/M/L) | method | note</code></p>
+<p>三条硬规则：① 没有 source_url 的数字只能是 Assumed；② Assumed 不得作为「可做·放量」主口径；③ 同一结论引用多个来源时保留各自 sample_n 与 captured_at，不得合并口径。</p>
+<p>采集侧 record schema：<code>marketplace · query · item_id · sku_group（变体合并键）· title · price · price_type(标价/券后/成交) · sold_index · review_count · rating · currency · captured_at · url · snapshot_path</code></p>
+<p>快照目录：<code>system/snapshots/YYYY-MM-DD/</code>，文件名 <code>evidence_id_短描述.html</code>，配套 <code>manifest.json</code> 记录 URL + 抓取时间 + SHA256。</p><h3>数据源合规与降级表</h3><table><tr><th>层级</th><th>主源</th><th>备源/降级</th><th>失败判定与冷却</th><th>合规边界</th></tr><tr><td>主源</td><td>1688 商品详情页 WebFetch</td><td>义乌购 / chinagoods / 1688 tw 镜像</td><td>RGV587 或返回 price=0 → 停手冷却 30min，切备源</td><td>只抓公开页，遵守 robots 与服务条款，不绕登录/不批量撞接口</td></tr><tr><td>主源</td><td>平台前台聚合页 WebFetch</td><td>WebSearch 快照（必须标快照日期与冲突）</td><td>反爬/403 → 标无直评，改跨平台同供应链评论迁移并注明非目标站直评</td><td>公开页面只读；不模拟登录、不绕风控</td></tr><tr><td>辅助</td><td>AgentEarth 连接器</td><td>免费档工具 / WebSearch / WebFetch</td><td>余额不足 → 立即换源，不催充值</td><td>按账号配额使用</td></tr></table></section>
+<section id="s5"><h2><span class="idx">5</span>VOC schema · 竞品矩阵 · IP 初筛 · 品类合规矩阵</h2><ul><li>抽样：每条链接近 12 个月 1–3 星全量 + 4–5 星随机 30%，去重、去默认好评；每个观点单元逐字保留原文与位置。</li><li>字段：<code>review_id · 原文片段 · 位置(start-end) · aspect 两级 · 极性 · 强度1–3 · 类型(优势/缺陷/未满足需求/预期不符/物流服务/建议/其他) · 后果(无/不便/功能失效/退货/财物损失/安全) · context · experienced · confidence</code></li><li>难例规则：转折拆两条；「用了三个月就坏」时间反转单独记耐久；否定记正面；反讽记负面；假设句不计入负面提及率；星级与文字不符分开归因。</li><li>升级条件：同一痛点出现在 ≥2 个竞品、后果 ≥「退货」、且供应链可解决——才写进改款建议并重算门槛。</li><li>一致性：抽 10% 双人标注算一致性，分歧先对规则再统计（不达标不发布 P 值排序）。</li><li>优先级用公式③，F 必须归一化 F_norm。</li><li><b>按维度归类，禁止按 ASIN 组织</b>（<code>EV-20261222-011</code>）：维度级输出必须含 <code>dimension / pain_point / frequency / percentage / affected_brands / brand_opportunity / product_solution</code> 七字段，缺项标 null 不得留空。</li><li><b>服务风险预警阈值</b>（<code>EV-20261222-010</code>，辅助 R02 与严重度锚定，达危险线计入压测）：收到二手/瑕疵品 &gt;2% 警告、&gt;5% 危险；配件缺失 &gt;1%/&gt;3%；退换货困难投诉 &gt;5%/&gt;10%；客服负面评价 &gt;3%/&gt;7%。</li><li><b>拟改款功能三源验证</b>（<code>EV-20261222-007</code>，来自 <code>zach-feature-demand-validator</code>）：Review 信号（直接提到/抱怨缺失/吐槽现有实现）＋关键词信号（用户主动搜索该功能）＋社区信号（Reddit/Quora/小红书/知乎购买前讨论）。三源交叉才算真需求；缺任一维写「未验证/待补充」，不得把主观觉得合理当卖点。无付费数据源时降级为本地评论包 + WebSearch，关键词维明确标「未验证」。</li></ul>
+<h4>5. 竞品属性矩阵（供需缺口）</h4>
+<ul><li>取类目 Top100（或前 3 页）链接，逐条打属性标签（材质/规格/功能/配件数/价格带/主图类型/差评主题）。</li><li>标题正则先覆盖（通常 70–80%），未命中回详情页补验。</li><li>属性两两交叉成矩阵：行×列统计「在售数 / 中位价 / 中位月销 / 差评密度」；并额外输出 <b>CR5 销量头部集中度、价格带分布、全市场标题高频卖点词、搜索页快照对比</b>（<code>EV-20261222-012</code>）。取不到显示 <code>—</code>，不做推测。</li><li>找两类格子：「高需求低供给」（有销量且商品数少）、「高痛点低改良」（差评高但无人改款）；<b>薄供给定义 ≤2 款，空白点 0 款必须附原因分析</b>（技术限制 / 需求不存在 / 被忽视），不写原因不算机会。</li><li><b>需求海市蜃楼校验</b>（<code>EV-20261222-009</code>）：搜索量上升但 Top5 商品总销量持平 → 搜而不买，不得判需求成立；评论增速慢而稳为真需求信号，爆发式须标刷评/广告驱动风险。</li><li>每个候选格子挂 evidence_id 后进 G3；通过 G1/G2/R 硬门槛后在候选池内按公式⑧ HPI 5D 连续排序，不因硬阈值抹掉边界品，但也不得借排序放行。</li></ul><p>（只做初筛，不出 FTO 结论）</p>
+<table><tr><th>步</th><th>动作</th><th>要做/要记</th><th>留证</th></tr><tr><td>1</td><td>商标</td><td>商品/包装/标题/详情出现词逐一查中国商标网与目标国库（USPTO/UKIPO/EUIPO），记录注册人、类别、状态</td><td>查询截图、日期、商标号</td></tr><tr><td>2</td><td>专利/外观</td><td>关键词 + Locarno 分类号在 Google Patents / CNIPA / 目标局检索；必须看法律状态和权利要求，不能只看标题</td><td>公开号、权利要求页、状态页、日期</td></tr><tr><td>3</td><td>关联案件</td><td>核对涉案专利保护的具体产品（机器案≠耗材案），查 TRO 记录</td><td>案号、法院、涉案专利号</td></tr><tr><td>4</td><td>逐法域独立查</td><td>US / UK / EU / AU / CA / MX 各查本地库；禁止用一国结论推全部</td><td>每站一行记录</td></tr><tr><td>5</td><td>版权/素材</td><td>图片、字体、IP 形象溯源；供应商实拍逐张验</td><td>原图链接、授权凭证</td></tr><tr><td>6</td><td>结论</td><td>只能三态：命中（引证号）/ 未见明显预警（≠通过）/ 需专业 FTO</td><td>检索记录表归档</td></tr></table>
+<h4>7. 品类合规矩阵（按品类 × 目标市场维护，上线前必查）</h4>
+<table><tr><th>品类</th><th>目标市场</th><th>认证/标准</th><th>适用条件</th><th>状态</th></tr><tr><td>食品接触硅胶/塑料</td><td>中国</td><td>GB 4806.16-2025（2026-09-02 实施，VOM ≤0.5g/100g）</td><td>接触食品即强制，旧标报告实施后批次无效</td><td>已查证</td></tr><tr><td>一次性卫生用品</td><td>中国</td><td>GB 15979-2024 / GB 38598</td><td>马桶垫、湿巾等，需卫生许可</td><td>已查证</td></tr><tr><td>电子/带电</td><td>欧盟/美国/英国</td><td>CE / FCC / UKCA；REACH、EPR</td><td>带电或进入欧盟包装法范围</td><td>按 SKU 复核</td></tr><tr><td>儿童用品</td><td>美国/欧盟</td><td>CPC / EN71</td><td>面向 12 岁以下即强制</td><td>按 SKU 复核</td></tr><tr><td>日本市场</td><td>日本</td><td>PSE</td><td>电器/玩具</td><td>按 SKU 复核</td></tr></table></section>
+<section id="s6"><h2><span class="idx">6</span>平台规则与费率（生效日/复核日/冲突标记）</h2><div class='box amber'><b>费率冲突统一口径</b>：正文只留一个数，冲突情景放压测包单列，不混写。</div><table><tr><th style='width:10%'>ID</th><th>现行口径</th><th style='width:22%'>状态</th></tr><tr><td><b>F-01</b></td><td>PDD：0 佣金 + 0.6% 基础技术服务费（年成交≤12万全额返还，小卖家实际≈0）；退款退服务费；新店快递 2.5–4 元/单</td><td><span class='tag t-amber'>口径冲突待后台核实</span></td></tr><tr><td><b>F-02</b></td><td>Temu 全托管：0 佣金 + 0.5% 服务费（平台核价），保证金 ¥1000（0 元入驻、回款中冻结）；结算 30–45 天；美区全托管已关闭仅半托管（保证金 ¥10000 起）</td><td><span class='tag t-amber'>口径冲突待后台核实</span></td></tr></table><details><summary>展开历史平台规则正文（v4.2 冲突处以本章为准）</summary>
+   <span>6</span>多平台对比与退货率 
+  <div><b>多平台对比是硬性要求</b>
+  推荐任何品不能只给单一平台数据。必须给同一品在主要平台（淘宝/京东/拼多多/抖音/小红书）的表现对比 + 平台风险分散建议，防止单一平台违规/封店导致全军覆没。用户：&amp;quot;只看利润不行，我们做的是C端。&amp;quot;</div>
+  <h3>6.1 核心原则</h3>
+  <p>同一品在不同平台竞争结构完全不同，不能用一个平台数据判断另一个平台。案例（便携榨汁杯）：淘宝头部10%集中度61%、抖音38%、拼多多72%；价格带拥挤度淘宝0.58、抖音0.31、拼多多0.83 → 中高客单抖音机会最大。</p>
+  <h3>6.2 平台风险矩阵（2026 硬数据）</h3>
+  <table>
+    <tr><th>平台</th><th>爆款寿命&amp;amp;gt;1年商家占比</th><th>退货率评分</th><th>定位</th></tr>
+    <tr><td>京东</td><td><b>62.25%</b></td><td>1.52（最低）</td><td>高客单低比价、品质心智、复购稳</td></tr>
+    <tr><td>淘宝/天猫</td><td>56.95%</td><td>天猫2.12 / 淘宝2.37</td><td>搜索成交、评价沉淀、比价严重</td></tr>
+    <tr><td>小红书</td><td>—</td><td>2.83</td><td>种草转化慢、适合美妆生活方式</td></tr>
+    <tr><td>拼多多</td><td>5.3%</td><td>3.26</td><td>极致低价、利润薄、履约要求高</td></tr>
+    <tr><td>快手</td><td>0.66%（50.57%只活1-3月）</td><td>3.91</td><td>下沉市场、客单低</td></tr>
+    <tr><td>抖音</td><td>1.32%（62.91%只活3-6月）</td><td><b>4.27（最高）</b></td><td>内容冲动、退货高、爆款短、素材衰减快</td></tr>
+  </table>
+  <h3>6.3 退货率基准与红线</h3>
+  <table>
+    <tr><th>品类</th><th>退货率区间</th><th>红线</th></tr>
+    <tr><td>服装鞋帽</td><td>20-40%（女装直播40-80%）</td><td>15% → 直接否</td></tr>
+    <tr><td>珠宝玉石</td><td>大促80-90%</td><td>否</td></tr>
+    <tr><td>美妆个护</td><td>5-10%（部分口径25-40%，口径分歧要标注）</td><td>—</td></tr>
+    <tr><td>家居厨房</td><td>6-15%</td><td>看弃货（运费&amp;amp;gt;货值时退货经济上不成立）</td></tr>
+    <tr><td>3C电子配件</td><td>3-10%（配件3-5%）</td><td>5% → 否</td></tr>
+    <tr><td>标准日用品</td><td>3-8%</td><td>—</td></tr>
+  </table>
+  <p>运费险成本 0.5-3元/单（成交即扣，非退货才扣）。退货率每升1个百分点，单件利润约被吃掉售价的0.2%量级。</p>
+  <h3>6.4 多平台避坑</h3>
+  <ul>
+    <li>同款不同价触发比价降权 → 要么差异化SKU、要么统一到手价；内容搬运查重降权；多店主体限制。</li>
+    <li>跨平台销量<b>不可直接相加</b>（类目体系/展示规则/更新频率不同），要合并须统一类目并按平台规模加权；本手册如实分平台呈现。</li>
+    <li>数据口径纪律：任何数字保留来源+采集时间+单位+口径四项；区分绝对销量/销量指数/评价数/UV区间，不可用评价数换算销量。</li>
+    <li>时间窗口对齐：近7天看异动、30天看结构、自然月做同比，结论标注来自哪个窗口。</li>
+    <li>三角验证：平台数据看趋势、财报/行业报告看规模、用户原声看需求、供应链数据看成本。找&amp;quot;可进入市场&amp;quot;而非&amp;quot;最大市场&amp;quot;。</li>
+  </ul>
+
+  <h3>6.4b 拼多多规则全解（2026-12 联网查证，国内首测平台）</h3>
+  <div><b>与淘宝是两套逻辑</b>淘宝=搜索为主、评价沉淀、快递8元/单、客单20-70元；拼多多=推荐70%/搜索30%、<b>同款比价价低者得流量</b>、快递2.5-4元/单（走量1.5元新店拿不到）、客单19.9-39.9。所有费率按月变动，入驻前以后台当期规则页为准。</div>
+  <h4>六项硬规则</h4>
+  <table>
+    <tr><th>维度</th><th>规则（已查证）</th></tr>
+    <tr><td>入驻门槛</td><td>个人店身份证即可、<b>0元入驻+保证金后置</b>，基础保证金500元起（2024.9由1000下调）。年交易额超10万需办营业执照。特殊类目（生鲜/食品/美妆）强制企业店。</td></tr>
+    <tr><td>费用</td><td><b>0佣金+0年费</b>；基础技术服务费0.6%（先用后付1%），退款按比例退服务费。活动保证金：秒杀冻结5000元、9.9特卖看评价数。</td></tr>
+    <tr><td>定价/流量</td><td><b>同款比价、价低者得流量</b>；自动跟价会越压越低&amp;quot;卖越多亏越多&amp;quot;。算法权重：点击率&amp;amp;gt;转化率&amp;amp;gt;退款率。新店30天流量倾斜+新人广告红包。防比价=做差异化SKU让系统无法直接对标。2026转向&amp;quot;新质供给&amp;quot;，原创/差异化获流量倾斜。</td></tr>
+    <tr><td>物流</td><td>新店快递<b>2.5-4元/单</b>（产业带走量才1.5-2元）。2025.5.15新规：延迟发货须&amp;quot;发货+揽收&amp;quot;双达标，每单赔3元；虚假发货赔实收5%（5-100元）。偏远地区中转费平台承担。</td></tr>
+    <tr><td>退货/仅退款</td><td>2025.4.22起<b>全面取消强制仅退款</b>，改商家与消费者协商+36小时协商期。运费险非强制0.3-6元/单（参加活动常要求）。低价小件一单仅退款仍亏≥6元。退货率：女装35-60%、家居日用约5%、饰品&amp;amp;gt;35%。</td></tr>
+    <tr><td>罚款</td><td>客服3分钟人工回复率&amp;amp;lt;50%罚1000元且无法报名活动（考核8:00-23:00）；假货2000元违约金/次+售假3倍（特定10倍）；侵权每条链接扣数百元保证金、批量可清零。IP投诉平台 ipp.pinduoduo.com，商家3次举证机会。</td></tr>
+  </table>
+  <div><b>1000元本金打法</b>唯一可活路径：0元入驻→保证金后置→1688代发→只报0门槛活动（新品冲量30件/五折抢翻天/领券中心）→出单再补保证金。三条选品硬线：①重量≤1kg不易碎无资质；②退货率&amp;amp;lt;10%（家居日用/收纳/文具/宠物小件）；③客单19.9-39.9且能SKU差异化防比价。必避：品牌卡通IP、女装、易碎大件、需资质类目、女装等高退货。</div>
+
+  <h3>6.5 跨境平台规则全解（2026-12 联网查证）</h3>
+  <div><b>为什么要学</b>用户指出&amp;quot;了解的平台太少&amp;quot;。此节系统补齐 11 个跨境平台的六项硬规则：入驻门槛 / 费用佣金 / 定价机制 / 物流 / 退货 / IP政策。所有费率按月变动，<b>下单/入驻前必须以卖家后台当期规则页为准</b>。1000元本金视角：先判断门槛，再判断费率能不能撑过冷启动。</div>
+
+  <h4>6.5.1 一张总表看平台定位（1000元本金适配度）</h4>
+  <table>
+    <tr><th>平台</th><th>主体门槛</th><th>费用/佣金</th><th>定价权</th><th>1000元适配</th></tr>
+    <tr><td><b>淘宝/天猫</b>（本土）</td><td>个人可开</td><td>软件服务费0.6%</td><td>卖家自主</td><td><span>✓ 主战场</span></td></tr>
+    <tr><td><b>Shopee</b></td><td>企业/个体户；首店3月免保证金+免佣</td><td>新马泰越17-22%+5%技术费</td><td>自主</td><td><span>△ 免佣窗口期可试</span></td></tr>
+    <tr><td><b>Temu全托管</b></td><td>个人/个体户/企业；保证金1000</td><td>0佣金，服务费0.5%</td><td><b>无（平台核价）</b></td><td><span>△ 能启动但被压价</span></td></tr>
+    <tr><td><b>eBay</b></td><td>个人可开，企业额度高</td><td>成交费10-15%+$0.30/单</td><td>自主</td><td><span>△ 门槛低可练手</span></td></tr>
+    <tr><td><b>Etsy</b></td><td>个人可开</td><td>上架$0.2+成交6.5%+支付3%</td><td>自主</td><td><span class="tag t-red">✗ 只卖手工/复古/材料包</span></td></tr>
+    <tr><td><b>速卖通</b></td><td>企业/个体户；保证金1万</td><td>POP 5-8%+2.5%；低价件强制半托管</td><td>部分</td><td><span class="tag t-red">✗ 保证金1万+锁180天</span></td></tr>
+    <tr><td><b>TikTok Shop</b></td><td>本地/跨境资质</td><td>佣金5-8%+达人佣金</td><td>自主</td><td><span>△ 需内容能力</span></td></tr>
+    <tr><td><b>Lazada</b></td><td><b>仅企业执照</b>；90天免保证金</td><td>1-4%+4%技术费</td><td>自主</td><td><span class="tag t-red">✗ 个体户进不去</span></td></tr>
+    <tr><td><b>Ozon</b>（俄）</td><td><b>仅企业执照</b>；0保证金</td><td>5-24%；提现门槛6500元</td><td>自主</td><td><span class="tag t-red">✗ 提现门槛卡死</span></td></tr>
+    <tr><td><b>Mercado Libre</b>（拉美）</td><td><b>仅有限责任公司</b></td><td>17-19%；低价件加收$附加费</td><td>自主</td><td><span class="tag t-red">✗ 流水/客单门槛</span></td></tr>
+    <tr><td><b>SHEIN</b></td><td>自营供货个体户可</td><td>0费用但只招服装供应商</td><td>买手核价</td><td><span class="tag t-red">✗ 3C小件不招</span></td></tr>
+    <tr><td><b>Walmart</b></td><td>邀请制+企业+GS1条码+美国退货地址</td><td>6-15%，0月租</td><td>自主</td><td><span class="tag t-red">✗ 准入门槛最高</span></td></tr>
+    <tr><td><b>亚马逊</b></td><td>企业执照+品牌备案</td><td>月租$39.99+佣金8-15%+FBA</td><td>自主</td><td><span class="tag t-red">✗ 本钱扛不住FBA</span></td></tr>
+  </table>
+
+  <h4>6.5.2 Temu 买手核价的完整逻辑（重点 · 之前踩过坑）</h4>
+  <div><b>教训来源</b>早期我用&amp;quot;售价×55%&amp;quot;倒推供货价，被用户纠正——Temu 是<b>买手核价</b>，卖家只有报价权、没有定价权。现彻底搞清机制如下。</div>
+  <p><b>三条产品线定价权</b>：① <b>全托管</b>=平台定价，你只报供货价，利润在报价那刻锁定（1000元能做）；② <b>半托管Y1</b>=海外仓备货，自主定价、风险自担；③ <b>Y2</b>=国内直发，自主定价+约2%服务费，申报价上限2026-04后放宽；④ <b>JIT</b>=全托管的备货方式，出单后48-72小时送国内仓、不压大库存。</p>
+  <p><b>核价四组参照（有顺序！）</b>：<b>① 外部同款价</b>（抓1688/亚马逊最低价=你的报价天花板，你在别处挂的批发价会变成上限）→ <b>② 站内同款最低价</b>（这就是&amp;quot;同一工厂第一次报价能过、第二次同款多了被打回&amp;quot;的原因，成本没变是参照系变了）→ <b>③ 类目供需</b>（红海压价狠，稀缺款核价可能高于亚马逊）→ <b>④ 履约成本</b>（头程/仓储/尾程/退货）。<b>量化锚：判定为实质同款时，核价=平台最低售价的80%-90%。</b></p>
+  <p><b>报价策略</b>：第一次报价预留10-15%议价空间（买手必砍），但别离谱否则判&amp;quot;没诚意&amp;quot;。底线公式：<code>供货价=采购成本+包装+国内运费+目标毛利+预估扣款</code>，扣掉退货率和资金占用后净利率8%就不做。<b>反报价要带可核依据</b>（同款阶梯价截图/成本拆解表/原料涨价凭证/材质差异对比图/组合装说明）——只写&amp;quot;成本高&amp;quot;基本无效。四类直接驳回：低于成本抢通过、规格与图不符、拆SKU变相提价、图片带第三方水印。</p>
+  <p><b>2026-04-10 重大变化</b>：取消强制跟价/自动降价/高价限流，价格权重70%→30%，评分/评价/履约/合规升到70%。<b>但≠随意定价</b>，超合理区间仍触发前端屏蔽（超六成卖家曾被限流、曝光骤降80%+）。防压价的产品端手段：改材质/加配件/换包装/做组合装→系统判定非同款→换比价锚点；用实景使用图+尺寸标尺替代工厂白底图。</p>
+  <p><b>罚款红线</b>：全托管72小时未达仓罚单价5%（最低5元/件）、虚假发货罚货值100%并冻结货款；半托管超时每单罚5美元或40元取高、质量售后按申报价3倍罚。品质分分档：90-100不罚、70-90罚1.5倍、60-70罚2.5倍、0-60罚5倍。售后率&amp;gt;5%预警、&amp;gt;10%可能下架。<b>保证金联动</b>：移动电源/电池3万、内存卡1万、儿童玩具1万；IP造假/遮挡Logo上调至1-10万。IP违规2026起<b>主体连坐</b>（一次侵权全部关联店限上新7天）。</p>
+
+  <h4>6.5.3 其他平台要点速记</h4>
+  <ul>
+    <li><b>Shopee</b>：东南亚流量第一（六国月访问5.25亿）。首店前3月免佣（每月500单上限，新加坡延至6月）+3月免保证金=0元启动。个体户可开。<b>但费率偏高</b>：马来18.36%+3.78%交易费+5%技术费，综合抽成可达25-30%。新店最快1-2周出首单。<b>策略：用免佣期快速测款，别长期做低毛利铺货。</b></li>
+    <li><b>Lazada</b>：<b>只认企业营业执照，个体户进不去</b>。2026-08起马新泰越加收4%技术费且售后退款不退。流量收缩（月访问仅7086万）。不适合1000元白牌。</li>
+    <li><b>速卖通</b>：保证金1万（保险可降占用）。<b>2026新规：10美元以下轻小件在半托管开放国只能走半托管、180天不能退出</b>——低价白牌失去自主定价+自发货组合，最不友好。</li>
+    <li><b>eBay</b>：个人可开、无月租、门槛低，成交费10-15%+$0.30/单，新账号前90天限$3000。适合汽配/收藏/二手/长尾小商品，是低预算练手场。坑：账号关联、蹭品牌词、物流时效虚标、不良交易率&amp;gt;2%降级断流。</li>
+    <li><b>Etsy</b>：<b>红线——只卖手工制作/复古(≥20年)/材料包</b>，量产切割垫会被判&amp;quot;非手工&amp;quot;下架甚至封店（首次审核通过率约65%）。费用：上架$0.2+成交6.5%+支付3%+$0.25。手工艺垂直、转化高，但品必须真的是手工/材料。</li>
+    <li><b>Walmart</b>：门槛最高——邀请制/白名单、企业执照、GS1条码、美国本土退货地址、过往北美流水与店铺绩效、W-8BEN-E/EIN。0月租但审核严（DSV评分高）。</li>
+    <li><b>Ozon</b>（俄）：0保证金但<b>仅企业执照</b>、<b>提现门槛6500元</b>（未达滚存）。3C电子热招但手机壳数据线是红海。2026-04接入Rospatent实时商标核验（中国有商标在俄未注册也过不了）、禁售品直接终止合同。冻卡/汇率风险高，建议人民币结算+官方物流，作Temu跑通后的第二站。</li>
+    <li><b>Mercado Libre</b>（拉美）：仅有限责任公司、0费用但招商看流水（自发货月均$5000）、建议客单价≥25美元。低价件有附加费（墨≤299比索加33比索/件）。IP政策BPP：4天回复制、仿牌冻结资金、重复侵权永久停用；禁用&amp;quot;like/similar/style&amp;quot;词，写&amp;quot;for/compatible with&amp;quot;、品牌填Generic。</li>
+    <li><b>SHEIN</b>：自营供货0费用0保证金但<b>只招服装供应商</b>（工厂500-1000㎡），3C小件不在招商范围；半托管/自运营要企业+海外仓。不是3C小件的平台。</li>
+    <li><b>TikTok Shop</b>：内容电商，佣金5-8%+达人佣金，东南亚份额快速逼近Shopee（39%）、需内容/达人能力，是增量渠道不是起点。</li>
+  </ul>
+  <p><span>选平台决策序</span>先看<b>主体门槛</b>（个体户能进哪些）→ 再看<b>费率能否撑过冷启动</b>（免佣窗口期）→ 再看<b>定价权</b>（核价平台利润被锁）→ 再看<b>退货/物流成本</b>（跨境退货多不划算）→ 最后看 IP 政策（TRO/连坐/封店）。<b>1000元最优路径：淘宝主战场 → Temu全托管或Shopee免佣窗口试水 → 跑通用公司执照开Ozon/半托管做第二站。</b></p>
+</details></section>
+<section id="s7"><h2><span class="idx">7</span>红利期 · 季节性 · 竞品与热销（历史正文，冲突以 v4.2 为准）</h2><div class='box blue'>第 6.2 节无定义、无出处的指数已删除；其余定性方法保留，须挂 evidence_id 后用于 G3。</div><details><summary>展开第 7 章 红利期与季节性</summary>
+   <span>7</span>红利期与季节性 
+  <h3>7.1 红利期判断框架（三维度）</h3>
+  <ul>
+    <li> 需求增长 ：搜索指数年增&amp;amp;gt;25%且连续6个月上升=启动；红海是增速&amp;amp;lt;5%或下降。</li>
+    <li> 竞争结构 ：CR5≤45% + Top100过半为近12月新品 + 平均评论&amp;amp;lt;300 = 未固化。</li>
+    <li> 平台扶持 ：目录/免佣/流量倾斜可延长6-12个月。</li>
+    <li>信号：价格持续降+新卖家激增=成熟后期；CPC连涨3月&amp;amp;gt;20%+头部垄断+新品难破千=红利结束。</li>
+  </ul>
+  <h3>7.2 生命周期四阶段（量化）</h3>
+  <table>
+    <tr><th>阶段</th><th>特征</th></tr>
+    <tr><td>导入期</td><td>新客&amp;amp;gt;70%、加购高转化低</td></tr>
+    <tr><td>成长期</td><td>销额同比&amp;amp;gt;25%、自然流量25-45%</td></tr>
+    <tr><td>成熟期</td><td>增速5-15%、自然流量55-75%</td></tr>
+    <tr><td>衰退期</td><td>连续两季同比降&amp;amp;gt;15%、促销弹性&amp;amp;lt;1</td></tr>
+  </table>
+  <p>用连续4周增速斜率 + 自然流量迁移 + 毛利减退货的&amp;quot;剪刀差&amp;quot;判断。</p>
+  <h3>7.3 季节性</h3>
+  <p>峰谷比 = 近12月搜索曲线峰值÷谷底：&amp;amp;gt;3强季节、1.3-1.5温和、&amp;amp;lt;1.2弱。区分&amp;quot;季节波动&amp;quot;（来年重启）与&amp;quot;衰退&amp;quot;（永久走低）。工具：抖音/头条逐日热度（385天数据）。</p>
+  <h3>7.4 已查证品类结论（2026-12）</h3>
+  <div>
+    <div><b>化妆刷 <span>有红利但近尾声</span></b>
+    抖音热度年+32%、峰谷比1.30；Q4占全年35-40%、1月峰6月谷7月空档；30-54元中端贡献38.2%；45%消费者&amp;quot;非促不买&amp;quot;、大促毛利压到18%；红利剩1-2年（功能微创新：可替换刷头/抗菌/磁吸旅行盒）；白牌生命周期&amp;amp;lt;8个月。</div>
+    <div><b>数据线 <span>无品类红利</span></b>
+    抖音热度年-4.6%（存量红海）；峰谷比1.26-1.30（弱）；&amp;amp;lt;18元销量59.3%但销售额仅21.8%（倒挂）；30-59元贡献29.4%；仅细分切口有机会（磁吸/一拖三/长线/&amp;amp;gt;59元高端）。</div>
+  </div>
+</details><details><summary>展开第 8 章 竞品分析与爆款</summary>
+   <span>8</span>竞品分析与爆款打造 
+  <h3>8.1 竞品分析框架</h3>
+  <ul>
+    <li> 找对标竞品 ：不是销量第一，而是&amp;quot;同价位、同人群、近1-2年刚完成冷启动的新品牌&amp;quot;。3条件：同一用户需求、同一搜索词/场景、价格带与决策相近。样本量：快判3个/改Listing 5个/备货立项8-10个。</li>
+    <li> 拆6维度 ：价格带（区间非单点）、销量与趋势（月销下滑=刷单嫌疑/产品力不足）、主图标题（3秒传卖点）、详情页（痛点场景+对比+晒图）、评价VOC（差评关键词=切入点）、流量来源结构。</li>
+    <li> 找黄金增长期 ：看&amp;quot;阅读量+品牌词搜索量&amp;quot;联动上涨那段才是有效打法，忽略试错期。</li>
+    <li> 进入判据 ：核心词前10有7+强品牌/高评价老品→找长尾或细分场景；头部评价数20倍于你且价格低于盈利底线→不正面跟卖。</li>
+  </ul>
+  <h3>8.2 让商品热销的打法</h3>
+  <ul>
+    <li> 破零与评价 ：围绕卖点引导评价（非空泛五星），带图/视频/追评长评价最有效；问大家区主动布高频问题正面回答。</li>
+    <li> 主图 ：直通车同计划放4张不同卖点主图跑3天看点击率，数据选图（审美会骗人，数据不会）。</li>
+    <li> 定价三选一 ：略低于竞品换转化、持平+赠品/服务、高于竞品必须明确差异化。</li>
+    <li> 大促蓄水 ：大促前21天优惠券锁收藏加购，当天限时秒杀刺激首批成交，再回调，让平台看到持续高转化争资源位。</li>
+    <li> 流量路径 ：搜索型（标题关键词+评价+问大家三件套）vs 内容型（视频带货+达人分销），按品类选主路径。</li>
+    <li> 风险红线 ：竞品突然降价50%先判断是否清库存，别盲目跟价；单日排名波动不调价，看连续多日趋势。</li>
+  </ul>
+  <h3>8.3 已验证案例：宠物梳毛刷（数据打法，但品本身被IP否决）</h3>
+  <p>淘宝1530款在售、抖音1000款。两条成功路径：品牌走搜索卡（OPM赛级针梳商品卡83%、HF 68%）；白牌走视频带货（宠有引力66%视频、T型排梳84%视频）。50款中29款白牌、TOP20含8白牌→新店能切。达人杠杆：宠有引力绑840达人/2353视频堆年销100w+。客单价分层：低价走量(9.5元) vs 专业溢价(OPM27.7/HF赛级109.7元)。<span class="tag t-red">注：此品因IP专利雷已被一票否决，仅作打法学习样本。</span></p>
+</details><details><summary>展开第 9 章 热销运营打法</summary>
+   <span>9</span>热销运营打法（淘天电商老兵） 
+  <h3>9.1 分预算试跑规则</h3>
+  <p>先扣进货/发货/预计退款/结算周转额，再定本轮总预算、广告额度、素材样品、权益额度、预留资金。选一条主链路，每轮只改一个因素（关键词/权益/素材），留同类未投商品作对照。给日限额、累计限额、观察时间、退款回看日期。</p>
+  <h3>9.2 停扩规则</h3>
+  <p>到硬性预算/亏损上限、库存触底、履约或承诺出问题时暂停；成交成本明显超限时先查对应漏斗。稳定净单成本+全店增量利润+库存+现金周转都支持时，才提一档预算重设限额。</p>
+  <h3>9.3 诊断漏斗顺序</h3>
+  <div>
+曝光 → 点击 → 下单 → 退款后净成交 → 履约<br>
+曝光不足→测有效流量　｜　点击低→测图片/搜索词/视频开头<br>
+成交低→查规格/到手价/详情/评价　｜　退款高→查承诺/质量/履约
+  </div>
+  <h3>9.4 平台规则纪律</h3>
+  <p>活动报名、入口、计费、退款回传等即时规则一律标&amp;quot;以后台当期为准/待核验&amp;quot;，给条件式方案（可报/先试/待核验/暂缓），不拍死。官方入口：阿里妈妈、千牛、抖店后台、巨量千川规则中心。</p>
+  <h3>9.5 热销量化阈值</h3>
+  <p>新品14天扶持窗口；点击率&amp;amp;gt;3%（家居&amp;amp;gt;4.5%）；加购率&amp;amp;gt;8%；收藏率&amp;amp;gt;5%；转化率&amp;amp;gt;3%；7天免费流量占比&amp;amp;lt;30%要重做。</p>
+  <h3>9.6 淘宝规则（2026-10 核实）</h3>
+  <ul>
+    <li>新店无成交时保证金基础额度=0，暂无需缴；首成交后按类目阶梯（女装N&amp;amp;lt;10万=1000元），可现金/保险/账期保障。</li>
+    <li>基础软件服务费=成交额×0.6%，年成交≤12万全额返还，小卖家实际≈0。</li>
+    <li>快递3-8元/单、运费险0.3-2元/单；淘宝卖家有完全定价权（区别于Temu买手核价）。</li>
+  </ul>
+</details></section>
+<section id="s8"><h2><span class="idx">8</span>ADR · 测款实验卡 · 回填与校准</h2><p> 与测款实验卡（模板在 decisions.json）</p>
+<p>ADR 字段：<code>id / 产品 / 平台 / 货源模式（外采·代发·自产）/ 结论四词 / 通过的门 / evidence_id 列表 / 关键假设 Assumed（±区间）/ 最坏压测 / 止损线 / 改口条件 / 复验日期 / 状态 active|archived|reopened / T+30 预测 vs 实际 / WAPE</code></p>
+<p>实验卡字段：<code>假设 / 预算（广告+备货+总风险敞口）/ 最小样本（≥1000 曝光 或 ≥100 点击 或 ≥15 单，三选一先到）/ 通过线 / 止损线 / 放量条件</code></p>
+<h4>9. 回填与校准规则</h4>
+<ul><li>T+14 回填：曝光、点击、CVR、单量、退货率、真实成交价、CPC；T+30 回填：退款后净贡献、实际净利。</li><li>每条预测保留「预测值 vs 实际值」，月度算 WAPE；误差 &gt;30% 的参数标黄，下轮改保守。</li><li>累计 ≥5 条带实际表现的案例后，才允许重拟评分权重（非负最小二乘）；权重变更版本化并写生效日。</li><li>实际数据覆盖「推断」参数后，旧 Assumed 记录标「已替换」但保留历史。</li><li><b>CVR 三线回填模板</b>（<code>EV-20261222-013</code>，仅模板、当前 0 样本不设阈值）：T+14/T+30 同时记录整体 CVR、自然 CVR、广告 CVR、核心词自然位波动事件，产出「观察线 / 危险线 / 广告 CVR 确认线」及命中率、召回率、Lift；若广告 CVR 与自然 CVR 同步变差，判为商品/承接问题而非单纯流量稀释。</li></ul><h3>现行决策记录（ADR）</h3><table><tr><th>ID</th><th>产品</th><th>平台</th><th>结论</th><th>止损线</th><th>改口条件</th></tr><tr><td colspan='6' style='color:var(--sub)'>按隔离纪律默认空：具体商品不进底层，仅用户点名要求归档时单独记录。</td></tr></table><div class='box red'><b>校准现状：带实际表现样本 = 0 条，尚不允许重拟评分权重。</b></div></section>
+<section id="s9"><h2><span class="idx">9</span>图片生产与选品必附实物图（历史正文）</h2><div class='box blue'><b>纪律不变</b>：选品必附真实实拍图 + 1688 链接 + 供应商 + 进货价；带刻度商品绝不用 AI 直接生成数字；看图验货对板。</div><details><summary>展开第 10 章 图片生产工作流</summary>
+   <span>10</span>图片生产工作流 
+  <div><b>关键纠正（用户连两次）：带刻度商品图绝不能用 ImageGen 直接生成</b>
+  AI 生成的刻度数字必然重复错乱。&amp;quot;纯色&amp;quot;指 不带卡通IP图案 ，不是无刻度——我们卖的是&amp;quot;纯色+带真实刻度&amp;quot;款。为躲刻度错乱把刻度去掉=做错款。正确路径见下。</div>
+  <h3>10.1 正确出图路径（已验证）</h3>
+  <ol>
+    <li>WebSearch 图片搜索找 现成的真实带刻度商品图 （英文关键词更易命中）。</li>
+    <li><code>buddy-image-processing</code> 的 matting 抠图，保留真实印刷刻度。</li>
+    <li>Pillow 合成白底/场景/卖点/对比图，叠加中文卖点文字。 绝不重新生成刻度数字。 </li>
+  </ol>
+  <h3>10.2 主图 5 张逻辑</h3>
+  <table>
+    <tr><th>#</th><th>类型</th><th>要点</th></tr>
+    <tr><td>1</td><td>白底主图</td><td>纯白背景居中45度俯拍、干净无杂质，只突出1个最强卖点</td></tr>
+    <tr><td>2</td><td>场景图</td><td>真实使用场景、生活化代入</td></tr>
+    <tr><td>3</td><td>卖点图</td><td>1个最强卖点大字、留白（<b>禁止编造参数</b>，如无依据的&amp;quot;5mm&amp;quot;）</td></tr>
+    <tr><td>4</td><td>对比图</td><td>使用前/后真实对比，要有区分度</td></tr>
+    <tr><td>5</td><td>促销图</td><td>真实优惠</td></tr>
+  </table>
+  <h3>10.3 图片合规</h3>
+  <p>不生成他人品牌logo/真人肖像/卡通IP（版权雷，呼应红线11）。有实拍图优先精修，生图适合无素材时的概念图/待测图。出图prompt末尾固定加&amp;quot;电商主图/产品摄影, 高清晰度, 商业质感, 干净背景&amp;quot;。</p>
+  <h3>10.4 款式核查教训（货不对板）
+  供应商标题写「纯色通用款」，实拍图却全是卡通 IP 图案款（版权雷）——下结论前必须逐张核对供应商实拍图，不能只看标题/类目；纯色无 IP 需以实拍为准并复核刻度/参数真实性。
+</h3></details></section>
+<section id="s10"><h2><span class="idx">10</span>交付前自检清单（22 项，任一不过不交付）</h2><p>（22 项，任一不过不交付）</p>
+<ul><li>版本号是否唯一且由脚本生成？</li><li>本次结论引用的每个数字是否有 evidence_id 或明确标 Assumed？</li><li>Assumed 是否给了 ±敏感性区间且没当主口径？</li><li>是否同时给了外采 / 代发 / 自产（适用时）各自口径？</li><li>是否先过 G1 IP、再 G2 红线、再进入评分？</li><li>红线例外是否属于预先写明的条件？</li><li>同行售卖矩阵是否 ≥8 条同规格、含抓取时间？</li><li>VOC 是否 ≥20 条观点单元、含五星里的吐槽句？</li><li>VOC 的 P 值是否用归一化后的 F_norm 计算？</li><li>是否用期望贡献公式（区分仅退款/退货退款）而非 0.35 系数？</li><li>是否做了最坏压测（固定参数包）？</li><li>定价是否锚真实成交价带，并给出「价×量」总利润最大点？</li><li>月度双轨是否写明备货上限×周转次数与广告约束取小？</li><li>结论词是否只用四个统一词之一？</li><li>是否写了止损线、改口条件、复验日期？</li><li>脚本是否在技能包 scripts/ 内并有运行记录？</li><li>引用的页面是否存了快照与 hash？</li><li>待补证据是否单独列出而不是藏在正文？</li><li>拟改款功能是否过了 Review / 关键词 / 社区三源验证，缺维是否写「未验证」？</li><li>VOC 是否按维度归类并含七字段（频次/占比/涉及品牌/品牌机会/产品方案）？</li><li>竞品矩阵是否输出 CR5 / 价格带分布 / 薄供给≤2 原因，并排除需求海市蜃楼？</li><li>1688 采购是否按 ×1.3~×1.5 诱饵价修正后仍以询盘实价作主口径？</li></ul></section>
+<section id="s11"><h2><span class="idx">11</span>结构化案例库（默认空，仅用户点名后归档）</h2><p><b>隔离纪律</b>：选品结果不写入底层规则/案例/决策文件，避免下一轮被上一轮结论带偏。字段预留：产品 / 结论 / 否决主因 / 关键数字 / 脚本 / evidence_id；仅当用户明确指出问题或点名归档时才单独录入。</p><table><tr><th>ID</th><th>版本</th><th>产品</th><th>平台</th><th>结论</th><th>否决主因 / 要点</th><th>关键数字</th><th>脚本</th></tr><tr><td colspan='8' style='color:var(--sub)'>当前 0 条（v4.2 按用户要求清空所有具体商品）</td></tr></table></section>
+<section id="s12"><h2><span class="idx">12</span>脚本资产清单（目录自动生成）</h2><p><b>技能包目录自动生成：共 25 个 .py（含 smoke_test.py）</b>，以下清单由读取目录生成，无手写数字。</p><h3>核心与自检</h3><p><code>core_cost_model.py</code><br><code>crossborder_jurisdiction.py</code><br><code>crossborder_unit_economics.py</code><br><code>monthly_profit_target.py</code><br><code>scorecard_v2.py</code><br><code>smoke_test.py</code><br><code>temu_pricing_calculator.py</code></p><h3>其余脚本</h3><p><code>analyze_10cats.py</code> · <code>analyze_bands.py</code> · <code>analyze_pdd.py</code> · <code>analyze_pdd5k.py</code> · <code>analyze_pdd_new.py</code> · <code>analyze_petbrush.py</code> · <code>build_system.py</code> · <code>bundle_cost.py</code> · <code>cost_model_10.py</code> · <code>feature_demand_validator.py</code> · <code>hpi_signal_scoring.py</code> · <code>pdd5k_cost_model.py</code> · <code>pdd_cost_model.py</code> · <code>pet_toy_cost.py</code> · <code>scorecard_v2.py</code> · <code>select_10.py</code> · <code>taobao_cost_model_v2.py</code> · <code>temu_cost_model.py</code> · <code>verify_assets.py</code></p></section>
+<section id="s13"><h2><span class="idx">13</span>结构化变更日志（按版本折叠，HTML 严格闭合）</h2><details><summary><b>4.0</b> · 2026-12-22 · 结构性重构 · 用户「全部修 之后重新沉淀」+ 开源对标审计</summary><p><b>按《选品体系审计与补全_开源对标v1.0》44 条逐条修复并重新沉淀</b>：建立 system/ 结构化数据层（rules.json / evidence_ledger.json / cases.json / decisions.json / changelog.json / formulas.md / sops.md），HTML 降级为 build_system.py 的渲染层；版本号唯一来源、HTML 闭合自检、章节 0–14 顺序、脚本清单目录自动生成、铁律与公式迁回正文、四词结论表统一、红线条件式例外、评分卡 v2 启用、证据血缘与快照目录、七道门 G0–G6、ADR 与回填台账、18 项交付自检。</p><p><span class='tag t-grey'>来源：用户「全部修 之后重新沉淀」+ 开源对标审计</span> <span class='tag t-blue'>影响章节：all</span> <span class='tag t-blue'>脚本：build_system.py, verify_assets.py, scorecard_v2.py, smoke_test.py</span></p></details><details><summary><b>4.1</b> · 2026-12-22 · 开源再学习增量 · 用户要求 + GitHub 开源项目原文核验（zach22-1999/amazon-skills、liangdabiao</summary><p><b>按用户「再去网上的开源项目学习一下电商选品」重读 4 个开源项目并补体系缺口</b>：G3 升级为「同行矩阵＋VOC 七字段维度归类＋CR5/价格带/薄供给原因＋改款功能三源验证＋需求海市蜃楼校验」；新增公式⑧ HPI 5D 连续排序（安全前置/置信度惩罚/毛利封顶/风险旗标，不替代 G0-G6，边界品可见不放行）与公式⑨ 1688 诱饵价 ×1.3~×1.5 修正；补服务风险预警阈值表与 CVR 三线回填模板；新增 feature_demand_validator.py、hpi_signal_scoring.py 并纳入 smoke test（9/9）与 24 项自检、交付自检清单扩至 22 项；证据台账新增 7 条带 URL 的外部证据（EV-20261222-007~013）。</p><p><span class='tag t-grey'>来源：用户要求 + GitHub 开源项目原文核验（zach22-1999/amazon-skills、liangdabiao/amazon-sorftime-research-MCP-skill、DannylydST/sorftime-seller-agent、monagisa/shop-prism、MeRay-dev/awesome-ecommerce-retail-tools）</span> <span class='tag t-blue'>影响章节：2, 3, 4, 5, 12, 13</span> <span class='tag t-blue'>脚本：feature_demand_validator.py, hpi_signal_scoring.py, smoke_test.py, verify_assets.py, build_system.py</span></p></details><details><summary><b>4.2</b> · 2026-12-22 · 用户纠错·隔离与缺陷修复 · 用户明确指出问题并授权覆盖</summary><p><b>用户「商品删掉只保留我指出的问题 并将缺陷修复」</b>：清空 cases.json 12 条选品案例、decisions.json 的 ADR/实验卡/回填卡、evidence_ledger.json 中绑定具体商品的证据与快照条目、rules.json 的 H-01/H-02 商品假设与汇率表案例绑定、changelog.json 的 v1.1–v3.15 选品日志；历史正文脱敏为通用规则与方法论，references/11–14 商品举例改为通用表述。仅保留用户指出的 44 条审计问题、历次纠错形成的规则与开源方法论证据。修复缺陷：EV-20261222-007 重复 ID 去重；生成器空态渲染、自检 22 项标题与冒烟测试 7/7 字样同步；verify_assets.py 增加证据 ID 唯一与商品回潮硬断言。固化选品与原档隔离纪律（C-07 / 铁律 8）。</p><p><span class='tag t-grey'>来源：用户明确指出问题并授权覆盖</span> <span class='tag t-blue'>影响章节：1, 4, 8, 11, 13</span> <span class='tag t-blue'>脚本：build_system.py, verify_assets.py</span></p></details></section>
+<section id="s14"><h2><span class="idx">14</span>B 端源头厂打法（现行口径）</h2><div class='box green'><b>标准品定义</b>：规格固定 / 无需开版 / 现货囤货 / 走量复购；定制彩盒印 LOGO 属非标，降级为加选项。</div><p><b>现行六维权重（生效 2026-12-22，只此一套）</b>：复购频率 25% / 定制壁垒 20% / 源头厂产能匹配 20% / 账期友好 15% / 市场容量 10% / 季节稳定 10%</p><p><b>账期生死线</b>：账期 &gt;60 天且毛利 &lt;30% 否决；月结 90 天一票否决。</p><p><b>输出模板强制两栏</b>：外采 / 代发 / 自产各自净利与结论；不默认用户有厂。</p></section>
+<p class="foot">电商运营学习手册 · v4.2 · 由 system/build_system.py 生成 · SHA256 见 verify_assets.py</p>
+</div><script>
+function filter(k){k=(k||'').toLowerCase();document.querySelectorAll('section').forEach(function(s){
+  s.style.display=(!k||s.textContent.toLowerCase().indexOf(k)>=0)?'':'none';});}
+
+</script></body></html>
