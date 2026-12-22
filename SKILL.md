@@ -107,7 +107,7 @@ agent_created: true
 
 ### scripts/（可执行，无需加载进上下文）
 
-成本模型与分析脚本：两段运费成本模型、抛货计算、套装成本、竞品分析、1688 tw 镜像采集。核心 7 个脚本（`core_cost_model.py`、`temu_pricing_calculator.py`、`monthly_profit_target.py`、`crossborder_jurisdiction.py`、`crossborder_unit_economics.py`、`tshirt_ruler_voc.py`、`tshirt_ruler_price_volume.py`）＋ `scorecard_v2.py`、`build_system.py`、`verify_assets.py`、`smoke_test.py` 全部在技能包内。清单由目录自动生成，手写数量已废止；运行 `python scripts/smoke_test.py` 校验。
+通用成本模型、核价、月度目标、跨境法域与单位经济、评分卡、需求校验与 HPI 排序工具，全部不含具体商品数据；清单由目录自动生成，手写数量已废止；运行 `python scripts/smoke_test.py` 校验。
 
 ### assets/（产出时使用的模板）
 
