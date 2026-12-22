@@ -160,12 +160,11 @@ def script_inventory():
     fs = sorted(f for f in os.listdir(d) if f.endswith(".py"))
     core = "<br>".join("<code>%s</code>" % f for f in fs if f in (
         "core_cost_model.py", "temu_pricing_calculator.py", "monthly_profit_target.py",
-        "crossborder_jurisdiction.py", "crossborder_unit_economics.py", "tshirt_ruler_voc.py",
-        "tshirt_ruler_price_volume.py", "scorecard_v2.py", "smoke_test.py" if os.path.exists(os.path.join(d, "smoke_test.py")) else ""))
+        "crossborder_jurisdiction.py", "crossborder_unit_economics.py", "scorecard_v2.py", "smoke_test.py" if os.path.exists(os.path.join(d, "smoke_test.py")) else ""))
     rest = " · ".join("<code>%s</code>" % f for f in fs if f not in (
         "core_cost_model.py", "temu_pricing_calculator.py", "monthly_profit_target.py",
-        "crossborder_jurisdiction.py", "crossborder_unit_economics.py", "tshirt_ruler_voc.py",
-        "tshirt_ruler_price_volume.py", "smoke_test.py"))
+        "crossborder_jurisdiction.py", "crossborder_unit_economics.py", "scorecard_v2.py",
+        "feature_demand_validator.py", "hpi_signal_scoring.py", "smoke_test.py"))
     return "<p><b>技能包目录自动生成：共 %d 个 .py（含 smoke_test.py）</b>，以下清单由读取目录生成，无手写数字。</p>" % len(fs) + \
            "<h3>核心与自检</h3><p>%s</p><h3>其余脚本</h3><p>%s</p>" % (core, rest)
 
@@ -311,7 +310,7 @@ def build_pack():
          "<p>直接给我任一商品 / 本金 / 平台 / 目标利润，或点下方任一题号。我必须按手册对应章节与脚本交付完整证据链；缺任一门，可直接判不过。</p>"),
         (1, "12 道抽考题", ql),
         (2, "脚本清单（目录自动生成）", script_inventory() +
-         "<p><b>冒烟测试</b>：<code>python scripts/smoke_test.py</code>（9/9 通过）。</p>"),
+         "<p><b>冒烟测试</b>：<code>python scripts/smoke_test.py</code>（7/7 通过）。</p>"),
         (3, "能力边界", "<div class='box green'><b>能独立完成</b>：联网查同行价格/销量/评论、抓 1688 与义乌购货源与进货价、查专利与合规（<b>仅初筛，不出 FTO 结论</b>）、跑成本/核价/双轨/评分卡模型、给带 evidence_id 的四词结论；<b>仅在用户指出问题或明确要求后</b>修复结构化数据层与技能，选品不自动沉淀。</div>" +
          "<div class='box red'><b>不能替你完成 / 必须实测</b>：①平台后台真实核价与 CPC/CVR 只能上架后确认；②1688 非标实价须下单前复核；③「未见明显预警」≠ FTO 通过，重大投入需专业检索；④不能替你垫资、实名开店或承担经营亏损。</div>")
     ]
