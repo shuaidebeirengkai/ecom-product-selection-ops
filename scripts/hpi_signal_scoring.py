@@ -107,7 +107,7 @@ def demo():
         {"asin": "A", "star_rating": 4.6, "title": "yoga mat", "organic_share": 0.72,
          "reviews": 13, "monthly_sales": 106, "price_trend": "stable", "margin": 0.38,
          "sales_trend": "steady", "bsr_trend": "climbed_gt50", "top3_brand_share": 0.25},
-        {"asin": "B", "star_rating": 4.4, "title": "umbrella bag", "organic_share": 0.45,
+        {"asin": "B", "star_rating": 4.4, "title": "generic sample B", "organic_share": 0.45,
          "reviews": 400, "monthly_sales": 3000, "price_trend": "significant_decline", "margin": 0.15,
          "sales_trend": "flat", "bsr_trend": "stable", "defect_keyword_hits": 4},
         {"asin": "C", "star_rating": 3.5, "title": "cheap case"},
