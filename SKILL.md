@@ -10,16 +10,26 @@ agent_created: true
 
 把"小本金选品 → 红线排查 → 成本核算 → 同行拆解 → 决策评分 → 上新图 → 冷启动运营 → 复盘迭代"固化成可复用工作流。面向本金 1000~5000 元的个人卖家，目标是**不亏本、细水长流**。所有结论必须可追溯、可被用户考核。
 
+## v4.2 工程化门禁（2026-12-22 生效，优先级高于下方历史表述）
+
+- **唯一真相源 = `assets/system/*.json + *.md`**；HTML 是 `build_system.py` 的渲染层，禁止手改。版本号唯一来源 `rules.json → version`（当前 v4.2）。
+- **G0–G6 七道门**：数据准入 → IP/合规 → 红线硬筛 → 需求与竞争证据 → 单位经济 → 现金流×双轨 → 测款×回填。每道门有通过条件与产物，详见 [15-system-blueprint.md](references/15-system-blueprint.md)。
+- **统一结论四词**：`可做·放量` / `可做·小单测款` / `不可做` / `待补证据`。禁用「谨慎可做」及裸 GO/CONDITIONAL/TEST_ONLY/PASS。
+- **数据血缘硬规则**：无 source_url 的数字只能是 Assumed 且给 ±区间，不得作「可做·放量」主口径；Assumed 参数须配敏感性区间。
+- **放行三关**（并入 G0/G3）：同行售卖矩阵 ≥8 条＋同行评价原文 ≥20 条观点单元（按维度归类七字段）＋核价穿透后的保本与双轨；拟改款功能须过 Review/关键词/社区三源验证，缺维写「未验证」。
+- **公式唯一口径**：期望贡献退款分解（废止 0.35 系数）、F_norm 归一化 P 值、价×量总利润最大点、跨境 CM1/CM2/CM3 与保本 ROAS、月度双约束、V4.1 仅筛选项、HPI 5D 连续排序（不替代 G0-G6）与 1688 诱饵价 ×1.3~×1.5 修正。见 `assets/system/formulas.md`。
+- **自检**：`python scripts/smoke_test.py` 与 `python scripts/verify_assets.py`。
+
 ## 用户铁律（最高优先级，任何步骤都不得违反）
 
 1. **严谨第一**：每个数字标出处，区分【已查证】/【推断】，不编造、不用未经证实的假设倒推平台定价或费用。不知道就说"需核实/需你补充"。
-2. **不亏本是底线**：净利≤0 直接否；但薄利（净利 3~10 元）可接受——用户明确"利润低不怕，细水长流"。
-3. **先否决后评分**：先过知识产权关（最高优先级），再验其他红线，全部通过才进入六维评分。绝不反过来，绝不用"谨慎可做"和稀泥。
+2. **不亏本是底线**：G4 最坏压测期望单套贡献 ≤0 否决；但薄利（净利 3~10 元）可接受——用户明确"利润低不怕，细水长流"。唯一预先写明的例外是「可做·小单测款」（亏损上限 ≤本金 15% + 14 天止损线 + 仅自然流量可验证路径，不得放量）。
+3. **先否决后评分**：先过知识产权关（最高优先级），再验其他红线，全部通过才进入评分卡 v2（硬门槛单项淘汰，不参与加权；缺失维度记 null）。绝不反过来，绝不用"谨慎可做"和稀泥。
 4. **自主决策、少问用户**：用户明确"不要问我，按你思路来，只要结果"。能自己查的自己查，能自己定的自己定，只在客观无法获取（需用户本人身份/登录）时才说明。
 5. **不催充值**：数据源积分耗尽就自主换源（WebSearch/WebFetch 免费渠道、连接器免费档工具、内置出图），不停工、不甩给用户、绝不提充值。
 6. **售价必须锚定真实市场**：净利率算到异常高（>50%）时先怀疑售价拍高，把售价锚回平台真实成交价再算。不信模型拍脑袋价。
-7. **报表按需生成**：HTML 决策报表只在用户明确说"生成报表/出报告"时产出；平时用对话 + inline 图表展示。同款新表覆盖旧表，不堆垃圾文件。
-8. **手册后台自更新**：学到新知识/被纠正/出新结论 → 更新单一真相源手册 + 变更日志，不单独向用户报告（用户原话"下次的手册不用给我报告自己记好就行"）。
+7. **报表按需生成**：HTML 决策报表只在用户明确说"生成报表/出报告"时产出；平时用对话 + inline 图表展示。选品产出的独立脚本/报表不覆盖既有原档，仅用户指出问题或明确要求覆盖时才覆盖。
+8. **选品与原档隔离（2026-12-22 用户明确下达，优先级高于旧「手册后台自更新」）**：用户让选品/核价/判品时，只在对话与独立临时脚本中给结论，**不得**写入 `assets/system/*.json|*.md`、不得重跑 `build_system.py`、不得覆盖任何 HTML 原档、不得追加 changelog、不得同步技能包与仓库、不得把选出的具体商品（名称/价格/销量/VOC/成本/结论/ADR/回填卡）带入底层文件，以防下一轮选品被上一轮结论带偏形成「自绕」。**只有用户明确指出问题或明确要求修复/沉淀时**，才允许改底层原档并覆盖旧档。
 
 ## 工作流决策树
 
@@ -67,9 +77,10 @@ agent_created: true
 
 ## 持续学习机制（单一真相源）
 
-- 完整知识库手册：`assets/电商运营学习手册.html`（13 章 + 变更日志），是本技能的单一真相源。
-- 每次学到新知识/被纠正/出新结论：①改对应章节正文（旧结论标"已推翻"并覆盖，不留打架内容）②变更日志追加一行（版本+日期+改动+来源），版本号递增。
-- 结论冲突时以手册最新正文为准。
+- 结构化真相源：`assets/system/rules.json`（铁律分层/红线/四词/七道门/评分卡/术语/汇率/数据源）、`evidence_ledger.json`（数据血缘）、`cases.json`、`decisions.json`（ADR/实验卡/回填）、`changelog.json`、`formulas.md`、`sops.md`。
+- 渲染层：`assets/电商运营学习手册.html`、`assets/选品能力与技能沉淀_考核包.html`、`assets/证据与决策台账.html`，由 `scripts/build_system.py` 生成，**禁止手改**。
+- 仅当用户明确指出问题/要求修复或明确要求沉淀时：改对应 JSON/MD（正文覆盖旧口径、changelog.json 追加一行留痕）→ 重跑 `build_system.py` → 重跑 `verify_assets.py` 全绿后同步四处 MD5。**选品任务本身不触发此流程，也不把具体商品写入底层文件。**
+- 结论冲突时以 `assets/system/` 最新数据为准。
 
 ## Resources
 
@@ -87,12 +98,19 @@ agent_created: true
 | [08-data-sources.md](references/08-data-sources.md) | 取数渠道、1688 采集、风控规避、已装技能 |
 | [09-github-learned-methods.md](references/09-github-learned-methods.md) | GitHub 开源项目吸收的量化方法：关键词树/蓝海量化、需求四分法、评论痛点5分类、趋势权重、数据血缘、市场空白、1688-cli 以图搜货 |
 | [10-b2b-source-factory.md](references/10-b2b-source-factory.md) | **B端源头厂打法**：C/B端逻辑对照、B端六维评分、印刷报价成本公式、账期生死线、B端专属红线、落地五步。用户有工厂/做批发时用 |
+| [11-voc-pain-point-mining.md](references/11-voc-pain-point-mining.md) | **VOC同行差评痛点挖掘**：观点单元、P值优先级公式、五星好评里的吐槽句、预期不符先改描述、痛点→改款→成本→达标门槛闭环。用户问"同行差评/痛点/差异化/怎么改款"时用 |
+| [12-crossborder-unit-economics.md](references/12-crossborder-unit-economics.md) | **跨境多平台成本利润核算**：剥离GST/VAT→CM1/CM2/CM3瀑布→Max CPA与保本ROAS→含税保本价反推、订单口径vs结算口径、各站点费率与物流首重。用户问跨境利润/美金反推/平台抽成/定价是否站得住时用 |
+| [13-temu-pricing.md](references/13-temu-pricing.md) | **Temu核价与利润核算**：三套开源模型整合（V4.1生存线/六大费用组完整成本/比价博弈）、2026全托管与半托管规则、保本供货价与目标底价二分法、防重复计算、可直接运行的 `scripts/temu_pricing_calculator.py`。用户给商品问"Temu能不能做/核价多少/利润多少"时用 |
+| [14-monthly-profit-target.md](references/14-monthly-profit-target.md) | **本金→月利润→目标缺口标准交付**：单套贡献→本金分配→备货/广告双约束→三档转化→达标率/缺口%/需增长倍数→加本金与锁死本金两条反推路径，配套 `scripts/monthly_profit_target.py`。用户给"商品+本金+平台+目标月利润"时必用 |
+| [15-system-blueprint.md](references/15-system-blueprint.md) | **v4.1 工程化作业体系**：G0–G6 七道门、结论四词、修正公式、评分卡 v2、证据血缘与快照、VOC schema、竞品属性矩阵、IP SOP、ADR/实验卡/回填校准、22 项自检。每次选品交付前必读 |
+| [16-open-source-benchmark.md](references/16-open-source-benchmark.md) | **开源选品项目对标与增量吸收**：4 个核心项目原文核验、三源功能验证、VOC 七字段与服务风险阈值、HPI 5D 全排序与 1688 诱饵价修正、需求海市蜃楼校验、工具地图与拒绝项。需要补方法论或复核外部做法时用 |
 
 ### scripts/（可执行，无需加载进上下文）
 
-成本模型与分析脚本：两段运费成本模型、抛货计算、套装成本、竞品分析、1688 tw 镜像采集。运行前看文件头注释。
+成本模型与分析脚本：两段运费成本模型、抛货计算、套装成本、竞品分析、1688 tw 镜像采集。核心 7 个脚本（`core_cost_model.py`、`temu_pricing_calculator.py`、`monthly_profit_target.py`、`crossborder_jurisdiction.py`、`crossborder_unit_economics.py`、`tshirt_ruler_voc.py`、`tshirt_ruler_price_volume.py`）＋ `scorecard_v2.py`、`build_system.py`、`verify_assets.py`、`smoke_test.py` 全部在技能包内。清单由目录自动生成，手写数量已废止；运行 `python scripts/smoke_test.py` 校验。
 
 ### assets/（产出时使用的模板）
 
-- `电商运营学习手册.html`：单一真相源知识库（13 章 + 变更日志）。
+- `system/`：结构化真相源（rules / evidence_ledger / cases / decisions / changelog JSON + formulas.md + sops.md + snapshots/）。
+- `电商运营学习手册.html`（v4.2，0–14 章，渲染层）、`选品能力与技能沉淀_考核包.html`（v2.0，只引用与抽考）、`证据与决策台账.html`（数据血缘与回填）。
 - `选品决策报告模板.html`：报表骨架模板。
