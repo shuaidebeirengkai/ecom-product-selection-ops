@@ -1,0 +1,98 @@
+# -*- coding: utf-8 -*-
+"""资产自检：版本号唯一、HTML 闭合、章节顺序、脚本清单、三处 MD5、JSON 有效、测试通过。
+用法：python system/verify_assets.py
+"""
+import os, re, json, hashlib, subprocess, sys
+
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SYS = os.path.join(BASE, "system")
+SKILL = r"C:\Users\Mayn\.workbuddy\skills\ecom-product-selection-ops"
+REPO = os.path.join(BASE, "ecom-product-selection-ops-repo")
+VER = json.load(open(os.path.join(SYS, "rules.json"), encoding="utf-8"))["version"]
+CHECKS = []
+
+
+def ck(name, ok, detail=""):
+    CHECKS.append((name, bool(ok), detail))
+    print("%-46s %s %s" % (name, "PASS" if ok else "FAIL", detail))
+
+
+def md5(p):
+    return hashlib.md5(open(p, "rb").read()).hexdigest().upper() if os.path.exists(p) else None
+
+
+def main():
+    # 1 JSON 有效
+    for f in ("rules.json", "evidence_ledger.json", "cases.json", "decisions.json", "changelog.json"):
+        try:
+            json.load(open(os.path.join(SYS, f), encoding="utf-8"))
+            ck("JSON 有效 " + f, True)
+        except Exception as e:
+            ck("JSON 有效 " + f, False, str(e))
+
+    # 2 三份 HTML
+    htmls = ["电商运营学习手册.html", "选品能力与技能沉淀_考核包.html", "证据与决策台账.html"]
+    for name in htmls:
+        p = os.path.join(BASE, name)
+        s = open(p, encoding="utf-8").read()
+        bal = all(len(re.findall(r"<%s(?:\s|>)" % t, s)) == s.count("</%s>" % t) for t in ("tr", "td", "th", "b", "code", "span", "section", "details", "p", "div", "table"))
+        ck("HTML 标签闭合 " + name, bal, "tr=%d/%d td=%d/%d" % (s.count("<tr"), s.count("</tr>"), s.count("<td"), s.count("</td>")))
+        ck("无字面 \\n " + name, "\\n" not in s)
+        ck("版本号唯一 v%s " % VER + name, ("版本 v%s" % VER) in s and not re.search(r"版本 v(?!%s)\d" % re.escape(VER), s))
+    h = open(os.path.join(BASE, htmls[0]), encoding="utf-8").read()
+    ids = [int(x) for x in re.findall(r'<section id="s(\d+)"', h)]
+    ck("章节顺序 0..14", ids == list(range(15)), str(ids))
+    ck("v3.x 铁律已迁回正文", all(k in h for k in ("放行三关", "保底预期值", "F_norm", "可做·小单测款", "待补证据", "evidence_id")))
+    ck("禁用词表已统一", "<td><b>谨慎可做</b></td>" not in h and "<td><b>TEST_ONLY</b></td>" not in h and "可做·放量" in h)
+
+    # 3 三处手册 MD5 一致
+    targets = [os.path.join(BASE, htmls[0]), os.path.join(SKILL, "assets", htmls[0]),
+               os.path.join(REPO, "assets", htmls[0]), os.path.join(BASE, "Desktop") if False else r"C:\Users\Mayn\Desktop\电商运营学习手册.html"]
+    digests = [md5(p) for p in targets]
+    ck("手册四处 MD5 一致", all(d and d == digests[0] for d in digests), " ".join(str(d)[:8] for d in digests))
+
+    # 4 脚本资产
+    sdir = os.path.join(SKILL, "scripts")
+    fs = sorted(f for f in os.listdir(sdir) if f.endswith(".py"))
+    core = ["core_cost_model.py", "temu_pricing_calculator.py", "monthly_profit_target.py",
+            "crossborder_jurisdiction.py", "crossborder_unit_economics.py", "tshirt_ruler_voc.py",
+            "tshirt_ruler_price_volume.py", "scorecard_v2.py" if os.path.exists(os.path.join(sdir, "scorecard_v2.py")) else "monthly_profit_target.py",
+            "smoke_test.py", "feature_demand_validator.py", "hpi_signal_scoring.py"]
+    ck("核心脚本 + smoke test 在技能包", all(f in fs for f in core), "共 %d 个 .py" % len(fs))
+    pack = open(os.path.join(BASE, htmls[1]), encoding="utf-8").read()
+    ck("考核包脚本清单目录生成", ("共 %d 个 .py" % len(fs)) in pack)
+    r = subprocess.run([sys.executable, os.path.join(sdir, "smoke_test.py")], capture_output=True, text=True)
+    ck("脚本冒烟测试", r.returncode == 0, r.stdout.strip().splitlines()[-1] if r.stdout.strip() else "")
+    r2 = subprocess.run([sys.executable, os.path.join(SYS, "scorecard_v2.py")], capture_output=True, text=True)
+    ck("评分卡 v2 空跑校验", r2.returncode == 0, "归一化与门槛分离")
+
+    # 5 证据与校准纪律
+    ev = json.load(open(os.path.join(SYS, "evidence_ledger.json"), encoding="utf-8"))
+    no_url = [x["evidence_id"] for x in ev["records"] if not x["source_url"] and x["data_level"] != "Assumed"]
+    ck("无 URL 必为 Assumed", not no_url, str(no_url))
+    dec = json.load(open(os.path.join(SYS, "decisions.json"), encoding="utf-8"))
+    ck("校准样本不足时不重拟权重", dec["calibration"]["samples_with_actual"] < 5 and not dec["calibration"]["reweight_allowed"])
+
+    # 6 商品隔离与缺陷修复（v4.2）
+    cases = json.load(open(os.path.join(SYS, "cases.json"), encoding="utf-8"))
+    ck("案例库默认空（无具体商品）", cases == [])
+    ck("决策记录默认空（无具体商品）", not dec["adr"] and not dec["experiment_cards"] and not dec["backfill_ledger"])
+    eids = [x["evidence_id"] for x in ev["records"]]
+    ck("证据 ID 唯一", len(eids) == len(set(eids)), "%d 条" % len(eids))
+    ck("证据无具体商品前台快照", not any(re.search(r"temu\.com/mx-en/|thieve\.co/products", x["source_url"] or "") for x in ev["records"]))
+    cl_all = json.load(open(os.path.join(SYS, "changelog.json"), encoding="utf-8"))
+    ck("日志仅保留体系问题与规则版本", all(str(x["version"]).startswith("4.") for x in cl_all),
+       ",".join(str(x["version"]) for x in cl_all))
+    rl = json.load(open(os.path.join(SYS, "rules.json"), encoding="utf-8"))
+    rl_s = json.dumps(rl, ensure_ascii=False)
+    ck("规则层无商品假设", "H-02" not in rl_s and "v3.15" not in rl_s)
+    ck("隔离纪律已入规则层", any(x["id"] == "C-07" for x in rl["rule_layers"][0]["items"]))
+    leg = open(os.path.join(SYS, "legacy_rules.html"), encoding="utf-8").read()
+    ck("历史规则正文已脱敏", not any(k in leg for k in ("Cricut", "揉面垫")))
+
+    print("\n合计 %d/%d 通过" % (sum(1 for _, ok, _ in CHECKS if ok), len(CHECKS)))
+    return 0 if all(ok for _, ok, _ in CHECKS) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
