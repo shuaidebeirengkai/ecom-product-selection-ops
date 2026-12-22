@@ -1,0 +1,73 @@
+[
+  {
+    "version": "4.0",
+    "date": "2026-12-22",
+    "type": "结构性重构",
+    "summary_html": "<b>按《选品体系审计与补全_开源对标v1.0》44 条逐条修复并重新沉淀</b>：建立 system/ 结构化数据层（rules.json / evidence_ledger.json / cases.json / decisions.json / changelog.json / formulas.md / sops.md），HTML 降级为 build_system.py 的渲染层；版本号唯一来源、HTML 闭合自检、章节 0–14 顺序、脚本清单目录自动生成、铁律与公式迁回正文、四词结论表统一、红线条件式例外、评分卡 v2 启用、证据血缘与快照目录、七道门 G0–G6、ADR 与回填台账、18 项交付自检。",
+    "source": "用户「全部修 之后重新沉淀」+ 开源对标审计",
+    "affected_sections": [
+      "all"
+    ],
+    "related_scripts": [
+      "build_system.py",
+      "verify_assets.py",
+      "scorecard_v2.py",
+      "smoke_test.py"
+    ],
+    "evidence_ids": [
+      "EV-20261222-001"
+    ]
+  },
+  {
+    "version": "4.1",
+    "date": "2026-12-22",
+    "type": "开源再学习增量",
+    "summary_html": "<b>按用户「再去网上的开源项目学习一下电商选品」重读 4 个开源项目并补体系缺口</b>：G3 升级为「同行矩阵＋VOC 七字段维度归类＋CR5/价格带/薄供给原因＋改款功能三源验证＋需求海市蜃楼校验」；新增公式⑧ HPI 5D 连续排序（安全前置/置信度惩罚/毛利封顶/风险旗标，不替代 G0-G6，边界品可见不放行）与公式⑨ 1688 诱饵价 ×1.3~×1.5 修正；补服务风险预警阈值表与 CVR 三线回填模板；新增 feature_demand_validator.py、hpi_signal_scoring.py 并纳入 smoke test（9/9）与 24 项自检、交付自检清单扩至 22 项；证据台账新增 7 条带 URL 的外部证据（EV-20261222-007~013）。",
+    "source": "用户要求 + GitHub 开源项目原文核验（zach22-1999/amazon-skills、liangdabiao/amazon-sorftime-research-MCP-skill、DannylydST/sorftime-seller-agent、monagisa/shop-prism、MeRay-dev/awesome-ecommerce-retail-tools）",
+    "affected_sections": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "12",
+      "13"
+    ],
+    "related_scripts": [
+      "feature_demand_validator.py",
+      "hpi_signal_scoring.py",
+      "smoke_test.py",
+      "verify_assets.py",
+      "build_system.py"
+    ],
+    "evidence_ids": [
+      "EV-20261222-007",
+      "EV-20261222-008",
+      "EV-20261222-009",
+      "EV-20261222-010",
+      "EV-20261222-011",
+      "EV-20261222-012",
+      "EV-20261222-013"
+    ]
+  },
+  {
+    "version": "4.2",
+    "date": "2026-12-22",
+    "type": "用户纠错·隔离与缺陷修复",
+    "summary_html": "<b>用户「商品删掉只保留我指出的问题 并将缺陷修复」</b>：清空 cases.json 12 条选品案例、decisions.json 的 ADR/实验卡/回填卡、evidence_ledger.json 中绑定具体商品的证据与快照条目、rules.json 的 H-01/H-02 商品假设与汇率表案例绑定、changelog.json 的 v1.1–v3.15 选品日志；历史正文脱敏为通用规则与方法论，references/11–14 商品举例改为通用表述。仅保留用户指出的 44 条审计问题、历次纠错形成的规则与开源方法论证据。修复缺陷：EV-20261222-007 重复 ID 去重；生成器空态渲染、自检 22 项标题与冒烟测试 7/7 字样同步；verify_assets.py 增加证据 ID 唯一与商品回潮硬断言。固化选品与原档隔离纪律（C-07 / 铁律 8）。",
+    "source": "用户明确指出问题并授权覆盖",
+    "affected_sections": [
+      "1",
+      "4",
+      "8",
+      "11",
+      "13"
+    ],
+    "related_scripts": [
+      "build_system.py",
+      "verify_assets.py"
+    ],
+    "evidence_ids": [
+      "EV-20261222-001"
+    ]
+  }
+]
