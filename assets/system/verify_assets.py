@@ -55,9 +55,9 @@ def main():
     sdir = os.path.join(SKILL, "scripts")
     fs = sorted(f for f in os.listdir(sdir) if f.endswith(".py"))
     core = ["core_cost_model.py", "temu_pricing_calculator.py", "monthly_profit_target.py",
-            "crossborder_jurisdiction.py", "crossborder_unit_economics.py", "tshirt_ruler_voc.py",
-            "tshirt_ruler_price_volume.py", "scorecard_v2.py" if os.path.exists(os.path.join(sdir, "scorecard_v2.py")) else "monthly_profit_target.py",
-            "smoke_test.py", "feature_demand_validator.py", "hpi_signal_scoring.py"]
+            "crossborder_jurisdiction.py", "crossborder_unit_economics.py", "scorecard_v2.py",
+            "smoke_test.py", "feature_demand_validator.py", "hpi_signal_scoring.py",
+            "build_system.py", "verify_assets.py"]
     ck("核心脚本 + smoke test 在技能包", all(f in fs for f in core), "共 %d 个 .py" % len(fs))
     pack = open(os.path.join(BASE, htmls[1]), encoding="utf-8").read()
     ck("考核包脚本清单目录生成", ("共 %d 个 .py" % len(fs)) in pack)
@@ -88,7 +88,35 @@ def main():
     ck("规则层无商品假设", "H-02" not in rl_s and "v3.15" not in rl_s)
     ck("隔离纪律已入规则层", any(x["id"] == "C-07" for x in rl["rule_layers"][0]["items"]))
     leg = open(os.path.join(SYS, "legacy_rules.html"), encoding="utf-8").read()
-    ck("历史规则正文已脱敏", not any(k in leg for k in ("Cricut", "揉面垫")))
+    ck("历史规则正文已脱敏", not any(k in leg for k in ("已验证案例：", "已查证品类结论", "踩雷案例库")))
+
+    # 7 商品残留全量复扫（底层三目录 + 三份 HTML；排除自检关键词表自身）
+    kw = ["化妆刷", "数据线", "宠物梳毛", "防猫抓", "对齐尺", "导向尺", "雨伞袋",
+          "草球", "亚克力", "棘轮", "空气炸锅", "量勺", "量杯", "漏食球", "弹力球",
+          "宠有引力", "魅丝蔻", "MSQ", "OPM", "FURminator", "tshirt_ruler",
+          "petbrush", "pet_toy", "umbrella bag", "便携榨汁杯", "手动打蛋器"]
+    hits = []
+    def scan_file(p):
+        if os.path.basename(p) == "verify_assets.py":
+            return
+        try:
+            txt = open(p, encoding="utf-8").read()
+        except Exception:
+            return
+        found = [k for k in kw if k in txt]
+        if found:
+            hits.append("%s:%s" % (os.path.relpath(p, BASE), ",".join(found)))
+    for rt in (SKILL, SYS, REPO):
+        for dp, dn, fn in os.walk(rt):
+            if ".git" in dp or "snapshots" in dp:
+                continue
+            for f in fn:
+                if os.path.splitext(f)[1].lower() not in (".py", ".md", ".json", ".html", ".txt"):
+                    continue
+                scan_file(os.path.join(dp, f))
+    for name in htmls:
+        scan_file(os.path.join(BASE, name))
+    ck("底层无具体商品残留", not hits, "; ".join(hits[:6]))
 
     print("\n合计 %d/%d 通过" % (sum(1 for _, ok, _ in CHECKS if ok), len(CHECKS)))
     return 0 if all(ok for _, ok, _ in CHECKS) else 1
