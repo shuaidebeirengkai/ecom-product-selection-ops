@@ -1,0 +1,10 @@
+{
+  "adr": [],
+  "experiment_cards": [],
+  "backfill_ledger": [],
+  "calibration": {
+    "samples_with_actual": 0,
+    "reweight_allowed": false,
+    "rule": "累计 ≥5 条带实际表现的案例后，才允许非负最小二乘重拟权重；月度算 WAPE，误差 >30% 的参数标黄下轮改保守"
+  }
+}
