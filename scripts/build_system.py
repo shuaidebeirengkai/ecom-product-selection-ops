@@ -163,8 +163,8 @@ def script_inventory():
         "crossborder_jurisdiction.py", "crossborder_unit_economics.py", "scorecard_v2.py", "smoke_test.py" if os.path.exists(os.path.join(d, "smoke_test.py")) else ""))
     rest = " · ".join("<code>%s</code>" % f for f in fs if f not in (
         "core_cost_model.py", "temu_pricing_calculator.py", "monthly_profit_target.py",
-        "crossborder_jurisdiction.py", "crossborder_unit_economics.py", "tshirt_ruler_voc.py",
-        "tshirt_ruler_price_volume.py", "smoke_test.py"))
+        "crossborder_jurisdiction.py", "crossborder_unit_economics.py", "scorecard_v2.py",
+        "feature_demand_validator.py", "hpi_signal_scoring.py", "smoke_test.py"))
     return "<p><b>技能包目录自动生成：共 %d 个 .py（含 smoke_test.py）</b>，以下清单由读取目录生成，无手写数字。</p>" % len(fs) + \
            "<h3>核心与自检</h3><p>%s</p><h3>其余脚本</h3><p>%s</p>" % (core, rest)
 
