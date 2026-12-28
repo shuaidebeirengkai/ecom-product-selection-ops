@@ -1,35 +1,44 @@
 # -*- coding: utf-8 -*-
 """
-Temu 核价与利润核算器（整合三套开源模型，2026-12-22）
+Temu 核价与利润核算器（全托管 2026-12-28 口径修订 + 半托管模型）
 
-开源出处：
-1. zhuhongyin/global-ecom-skills — temu-pricing-calculator V4.1
-   回款 = 前台卷王价 × 45% × 汇率；总成本 = 1688价 + 3.5；铁律净利 > ¥5
-2. 666whatcanisay/TEMU-ERP — profit_model.py full-cost/2.0
-   六大费用组（商品与正向履约/退款退回与风险/平台服务与收款/运营与开发分摊/资金占用/税费准备）
-   + 基准/保守双情景 + 二分法求保本价与目标底价 + 防重复计算
-3. heySu/kuajing-profit-calculator — profit-calculator.html
-   核价测算 + 比价诊断（砍幅>50%命中全网比价）+ 首报策略（期望价×1.15~1.22）
+【全托管第一原则】核定供货价是「已知输入」，不是从前台零售价按固定比例倒推出来的。
+流程：商家提交报价 → 平台全网比价 → 返回核定供货价 → 商家接受/拒绝；销售期动态核价。
+商家利润 = 核定供货价 − 六组成本（采购/包材/入仓物流/退货损耗/处罚/资金占用/税费）。
+V4.1 的「前台价 × 45% × 汇率」是第三方经验值，非官方核价公式，已废止作核价入口，
+仅保留历史对照字段，禁止用于反推供货价或判定全托管盈亏。
 
-2026 平台规则（公开口径，以后台当期为准）：
+模型出处：
+1. 666whatcanisay/TEMU-ERP — profit_model.py full-cost/2.0（主口径）
+   六大费用组 + 基准/保守双情景 + 二分法求保本供货价与目标底价 + 防重复计算
+2. heySu/kuajing-profit-calculator — profit-calculator.html
+   比价诊断（砍幅>50%命中全网比价）+ 首报策略（期望价×1.15~1.22）
+3. zhuhongyin/global-ecom-skills — temu-pricing-calculator V4.1
+   仅历史对照，不得作为全托管收入输入
+
+2026 平台规则（公开口径，以后台核价单与当期协议为准）：
 - 美区全托管已关闭入驻，只开放半托管(Y1海外仓/Y2跨境直发)；全托管在欧洲/亚洲/拉美照常
-- 全托管 0 佣金、0.5% 服务费、保证金 ¥1000、结算约 30~45 天、供货价结算
+- 全托管 0 佣金、约 0.5% 服务费、保证金 ¥1000 起、结算约 30~45 天、按核定供货价结算
+- 全托管核价 = 全网比价（站内同款最低99折 / PDD主站9折 / 1688原价取最低 / 海外同款如亚马逊约85%），
+  看的是市场可比价，不是卖家的成本；报价六项成本法：采购+入仓物流(含包材)+退货损耗分摊
+  +处罚分摊(首报按供货价3%)+资金占用+目标利润(引流≥10%/常规15~20%/利润款≥25%)，首报上浮15~20%
+- 2026-04 取消强制跟价，价格权重 70%→30%，动态调价通知有 24h 响应期
 - 半托管佣金 6%~15%（家居百货 6~8%）、保证金 ¥10000 起、结算约 7~8 天
 - 半托管 SLA 达标可享约 12% GMV 尾程运费补贴
-- 2026-04 取消强制跟价，价格权重 70%→30%，但申报价高价率有独立考核
-- 核价三锚点：站内同款 99 折 / 1688 同源价 / 终端零售倒推（亚马逊/Shein 6~7 折）
 
 用法：
   python temu_pricing_calculator.py                      # 跑内置验证案例
   python temu_pricing_calculator.py --json '<JSON>'      # 传单个商品
   python temu_pricing_calculator.py --file input.json    # 传 JSON 文件（支持 products 数组）
 
-必填字段：name, purchase, temu_front_usd, mode
+必填字段：name, purchase, mode
   mode = "full"（全托管）或 "semi"（半托管）
+全托管必须提供：supply_price_cny（核定供货价，人民币）或 nucleus_usd（平台核定价，美元）；
+  未提供则输出「待补核定供货价」，绝不从 temu_front_usd 反推
 常用选填：packaging, domestic_freight, other_variable, fx, first_quote_usd,
-          nucleus_usd, target_usd, weight_kg, site, refund_percent, commission,
-          head_freight, overseas_handling, last_mile, shipping_subsidy, batch_units,
-          deposit, cash_days
+          target_usd, temu_front_usd(仅市场对照，非收入输入), weight_kg, site,
+          refund_percent, commission, head_freight, overseas_handling, last_mile,
+          shipping_subsidy, batch_units, deposit, cash_days
 """
 
 import sys
@@ -44,7 +53,7 @@ except Exception:
 
 D = Decimal
 FX_DEFAULT = D("6.7060")       # 中行折算价 2026-12-22；V4.1 原默认 7.2
-V41_SHARE = D("0.45")          # V4.1 前台卷王价→商家到手回款比例
+V41_SHARE = D("0.45")          # 历史经验值，已废止作核价入口，仅对照用
 V41_FULFILL = D("3.50")        # V4.1 国内履约费
 V41_PROFIT_FLOOR = D("5.00")   # V4.1 净利铁律
 
@@ -255,59 +264,82 @@ def calc_full(item):
     front_usd = dec(item.get("temu_front_usd"))
     front_cny = front_usd * fx
     first_usd = dec(item.get("first_quote_usd"))
+    first_cny = dec(item.get("first_quote_cny")) if dec(item.get("first_quote_cny")) > 0 else first_usd * fx
     nucleus_usd = dec(item.get("nucleus_usd"))
+    supply_cny_input = dec(item.get("supply_price_cny"))
     target_usd = dec(item.get("target_usd"))
+
+    # 主口径：核定供货价是已知输入，绝不由前台零售价按固定比例倒推
+    if supply_cny_input > 0:
+        supply_main = supply_cny_input
+        supply_basis = "核定供货价(实测/后台核价单,CNY)"
+    elif nucleus_usd > 0:
+        supply_main = nucleus_usd * fx
+        supply_basis = "平台核定价USD×汇率"
+    else:
+        supply_main = D("0")
+        supply_basis = "待补核定供货价（禁止用前台价×45%反推）"
 
     out = {"name": item.get("name"), "mode": "全托管", "site": item.get("site", "欧洲/亚洲/拉美（美区已关闭全托管入驻）"),
            "fx": float(fx), "inputs": {k: float(v) for k, v in sku.items()},
-           "temu_front_usd": float(front_usd), "temu_front_cny": r2(front_cny)}
+           "供货收入口径": supply_basis, "核定供货价_CNY": r2(supply_main),
+           "temu_front_usd": float(front_usd), "temu_front_cny": r2(front_cny),
+           "前台价用途": "仅作市场对照，不作为全托管收入输入"}
 
-    # L1 快速生存线 V4.1
-    v41_revenue_cny = front_usd * V41_SHARE * fx
-    v41_cost = sku["purchase"] + V41_FULFILL
-    v41_net = v41_revenue_cny - v41_cost
-    v41_be_usd = v41_cost / (V41_SHARE * fx)
-    v41_target_usd = (v41_cost + D("5")) / (V41_SHARE * fx)
-    out["L1_V41_survival"] = {
-        "回款预估_USD": r2(front_usd * V41_SHARE),
-        "回款预估_CNY": r2(v41_revenue_cny),
-        "总成本_CNY": r2(v41_cost),
-        "净利润_CNY": r2(v41_net),
-        "铁律": "净利 > ¥5.00 否则淘汰",
-        "status": ("STRONG_GO" if v41_net > 10 else "GO" if v41_net > 5 else
-                   "MARGINAL" if v41_net > 3 else "PASS"),
-        "盈亏平衡前台价_USD": r2(v41_be_usd),
-        "净利5元前台价_USD": r2(v41_target_usd),
-    }
-
-    # L2 完整成本模型：主口径用平台实际核定价（若有），否则用 V4.1 前台倒推回款
-    supply_main = nucleus_usd * fx if nucleus_usd > 0 else v41_revenue_cny
-    supply_basis = "平台实际核定价×汇率" if nucleus_usd > 0 else "V4.1前台卷王价×45%×汇率(经验倒推)"
-    base = full_cost_scenario(supply_main, sku, stress=False)
-    cons = full_cost_scenario(supply_main, sku, stress=True)
     be_supply = minimum_price(sku, False, D("0"))
     be_supply_cons = minimum_price(sku, True, D("0"))
     tgt_supply = minimum_price(sku, False, P["target_net_margin_pct"] / 100)
     tgt_supply_cons = minimum_price(sku, True, P["target_net_margin_pct"] / 100)
-    # 反推前台卷王价上限：供货价 / (45% × 汇率)
-    out["L2_full_cost"] = {
-        "供货收入口径": supply_basis,
-        "主口径供货价_CNY": r2(supply_main),
-        "基准": {k: v for k, v in base.items() if k != "rows"},
-        "保守": {k: v for k, v in cons.items() if k != "rows"},
-        "保本供货价_基准": be_supply,
-        "保本供货价_保守": be_supply_cons,
-        "目标底价15%_基准": tgt_supply,
-        "目标底价15%_保守": tgt_supply_cons,
-        "反推前台卷王价_保本USD": r2(D(str(be_supply)) / (V41_SHARE * fx)) if be_supply else None,
-        "反推前台卷王价_目标15%USD": r2(D(str(tgt_supply)) / (V41_SHARE * fx)) if tgt_supply else None,
-        "基准费用明细": base["rows"],
-    }
 
-    # L3 核价博弈（heySu）
+    # L1 历史对照（已废止作核价入口，保留仅为兼容历史脚本）
+    if front_usd > 0:
+        v41_revenue_cny = front_usd * V41_SHARE * fx
+        v41_cost = sku["purchase"] + V41_FULFILL
+        v41_net = v41_revenue_cny - v41_cost
+        out["L1_V41_survival"] = {
+            "已废止": True,
+            "禁止用途": "不得据此反推核定价或判定全托管盈亏；仅作历史经验对照",
+            "回款预估_USD": r2(front_usd * V41_SHARE),
+            "回款预估_CNY": r2(v41_revenue_cny),
+            "总成本_CNY": r2(v41_cost),
+            "净利润_CNY": r2(v41_net),
+            "盈亏平衡前台价_USD": r2(v41_cost / (V41_SHARE * fx)),
+        }
+
+    # L2 完整成本模型：收入 = 核定供货价；报价底线 = 二分法求出的保本供货价
+    if supply_main > 0:
+        base = full_cost_scenario(supply_main, sku, stress=False)
+        cons = full_cost_scenario(supply_main, sku, stress=True)
+        out["L2_full_cost"] = {
+            "供货收入口径": supply_basis,
+            "主口径供货价_CNY": r2(supply_main),
+            "基准": {k: v for k, v in base.items() if k != "rows"},
+            "保守": {k: v for k, v in cons.items() if k != "rows"},
+            "保本供货价_基准": be_supply,
+            "保本供货价_保守": be_supply_cons,
+            "目标底价15%_基准": tgt_supply,
+            "目标底价15%_保守": tgt_supply_cons,
+            "距保本线_基准_CNY": r2(supply_main - D(str(be_supply))),
+            "距保本线_保守_CNY": r2(supply_main - D(str(be_supply_cons))),
+            "基准费用明细": base["rows"],
+        }
+    else:
+        out["L2_full_cost"] = {
+            "供货收入口径": supply_basis,
+            "主口径供货价_CNY": r2(D("0")),
+            "status": "待补核定供货价",
+            "说明": "全托管禁止由前台价×45%反推收入；请填入后台核价单/实测供货价 supply_price_cny",
+            "保本供货价_基准": be_supply,
+            "保本供货价_保守": be_supply_cons,
+            "目标底价15%_基准": tgt_supply,
+            "目标底价15%_保守": tgt_supply_cons,
+            "基准费用明细": [],
+        }
+
+    # L3 核价博弈（以核定供货价为收入，核对砍幅与报价底线）
     l3 = {}
-    if nucleus_usd > 0:
-        revenue = nucleus_usd * fx
+    if supply_main > 0:
+        revenue = supply_main
         simple_cost = sku["purchase"] + sku["packaging"] + sku["domestic_freight"] + dec(item.get("simple_loss"))
         profit = revenue - simple_cost
         margin = profit / revenue * 100 if revenue > 0 else D("0")
@@ -319,11 +351,11 @@ def calc_full(item):
                     "勉强及格10-20%" if margin < 20 else "健康毛利>=20%")
         l3["完整成本净利_CNY"] = full_cost_scenario(revenue, sku, False)["net_profit"]
         l3["完整成本保守净利_CNY"] = full_cost_scenario(revenue, sku, True)["net_profit"]
-    if first_usd > 0 and nucleus_usd > 0:
-        gap = (first_usd - nucleus_usd) / first_usd * 100
-        l3["首报砍幅_pct"] = r2(gap)
-        l3["比价诊断"] = ("砍幅>50%：命中全网比价，系统在站内/1688找到远低同款" if gap > 50
-                       else "15-40%属正常博弈区间")
+        if first_cny > 0:
+            gap = (first_cny - revenue) / first_cny * 100
+            l3["首报砍幅_pct"] = r2(gap)
+            l3["比价诊断"] = ("砍幅>50%：命中全网比价，系统在站内/1688找到远低同款" if gap > 50
+                           else "15-40%属正常博弈区间")
     if target_usd > 0:
         l3["建议首报区间_USD"] = [r2(target_usd * D("1.15")), r2(target_usd * D("1.22"))]
         l3["1688高危线_USD"] = r2(sku["purchase"] * D("1.3") / fx)
@@ -391,22 +423,19 @@ def calc_semi(item):
 def judge(out):
     """汇总决策：取三层核算的交集，不靠单一口径放行。"""
     if out["mode"] == "全托管":
-        l1 = out["L1_V41_survival"]["status"]
-        l2 = out["L2_full_cost"]["基准"]["status"]
-        l2c = out["L2_full_cost"]["保守"]["status"]
+        l2c = out["L2_full_cost"]
+        if l2c.get("status") == "待补核定供货价":
+            return {"decision": "待补证据", "reasons": ["缺核定供货价，禁止以前台价×45%反推"]}
+        l2 = l2c["基准"]["status"]
+        l2_cons = l2c["保守"]["status"]
         reasons = []
         if l2 == "LOSS":
             reasons.append("完整成本基准亏损")
         elif l2 == "BELOW_TARGET":
             reasons.append("基准净利率低于15%目标")
-        if l2c == "LOSS":
+        if l2_cons == "LOSS":
             reasons.append("保守情景亏损")
-        if l1 in ("PASS", "MARGINAL") and "V4.1前台倒推" in out["L2_full_cost"]["供货收入口径"]:
-            reasons.append("V4.1生存线不达标(前台价过低)")
-        if out["L2_full_cost"]["反推前台卷王价_目标15%USD"] and \
-           out["temu_front_usd"] < out["L2_full_cost"]["反推前台卷王价_目标15%USD"]:
-            reasons.append("前台价低于15%净利目标所需价")
-        return {"decision": "PASS" if reasons else ("CONDITIONAL_GO" if l2c == "BELOW_TARGET" else "GO"),
+        return {"decision": "PASS" if reasons else ("CONDITIONAL_GO" if l2_cons == "BELOW_TARGET" else "GO"),
                 "reasons": reasons}
     else:
         base = out["基准"]["净利_CNY"]
@@ -445,8 +474,8 @@ def main():
                 "mode": "full", "site": "全托管",
                 "purchase": 11.9, "packaging": 0, "domestic_freight": 2.5,
                 "other_variable": 0, "simple_loss": 0.5,
-                "temu_front_usd": 6.5, "first_quote_usd": 12.45,
-                "nucleus_usd": 3.06, "target_usd": 6.5,
+                "temu_front_usd": 6.5, "first_quote_cny": 23.5,
+                "supply_price_cny": 20.5, "target_usd": 6.5,
                 "batch_units": 1000, "deposit": 1000,
             },
             {
@@ -454,8 +483,8 @@ def main():
                 "mode": "full", "site": "全托管(欧洲/亚洲/拉美)",
                 "purchase": 3.5, "packaging": 0.8, "domestic_freight": 1.5,
                 "other_variable": 0.3, "simple_loss": 0.18,
-                "temu_front_usd": 2.75, "first_quote_usd": 3.3,
-                "nucleus_usd": 2.0, "target_usd": 2.75,
+                "temu_front_usd": 2.75, "first_quote_cny": 7.2,
+                "supply_price_cny": 6.0, "target_usd": 2.75,
                 "batch_units": 1000, "deposit": 1000,
             },
             {
