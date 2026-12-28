@@ -17,7 +17,7 @@ agent_created: true
 - **统一结论四词**：`可做·放量` / `可做·小单测款` / `不可做` / `待补证据`。禁用「谨慎可做」及裸 GO/CONDITIONAL/TEST_ONLY/PASS。
 - **数据血缘硬规则**：无 source_url 的数字只能是 Assumed 且给 ±区间，不得作「可做·放量」主口径；Assumed 参数须配敏感性区间。
 - **放行三关**（并入 G0/G3）：同行售卖矩阵 ≥8 条＋同行评价原文 ≥20 条观点单元（按维度归类七字段）＋核价穿透后的保本与双轨；拟改款功能须过 Review/关键词/社区三源验证，缺维写「未验证」。
-- **公式唯一口径**：期望贡献退款分解（废止 0.35 系数）、F_norm 归一化 P 值、价×量总利润最大点、跨境 CM1/CM2/CM3 与保本 ROAS、月度双约束、V4.1 仅筛选项、HPI 5D 连续排序（不替代 G0-G6）与 1688 诱饵价 ×1.3~×1.5 修正。见 `assets/system/formulas.md`。
+- **公式唯一口径**：期望贡献退款分解（废止 0.35 系数）、F_norm 归一化 P 值、价×量总利润最大点、跨境 CM1/CM2/CM3 与保本 ROAS、月度双约束、Temu 全托管以核定供货价为唯一收入（废止前台×45%反推）、HPI 5D 连续排序（不替代 G0-G6）与 1688 诱饵价 ×1.3~×1.5 修正。见 `assets/system/formulas.md`。
 - **自检**：`python scripts/smoke_test.py` 与 `python scripts/verify_assets.py`。
 
 ## 用户铁律（最高优先级，任何步骤都不得违反）
@@ -100,7 +100,7 @@ agent_created: true
 | [10-b2b-source-factory.md](references/10-b2b-source-factory.md) | **B端源头厂打法**：C/B端逻辑对照、B端六维评分、印刷报价成本公式、账期生死线、B端专属红线、落地五步。用户有工厂/做批发时用 |
 | [11-voc-pain-point-mining.md](references/11-voc-pain-point-mining.md) | **VOC同行差评痛点挖掘**：观点单元、P值优先级公式、五星好评里的吐槽句、预期不符先改描述、痛点→改款→成本→达标门槛闭环。用户问"同行差评/痛点/差异化/怎么改款"时用 |
 | [12-crossborder-unit-economics.md](references/12-crossborder-unit-economics.md) | **跨境多平台成本利润核算**：剥离GST/VAT→CM1/CM2/CM3瀑布→Max CPA与保本ROAS→含税保本价反推、订单口径vs结算口径、各站点费率与物流首重。用户问跨境利润/美金反推/平台抽成/定价是否站得住时用 |
-| [13-temu-pricing.md](references/13-temu-pricing.md) | **Temu核价与利润核算**：三套开源模型整合（V4.1生存线/六大费用组完整成本/比价博弈）、2026全托管与半托管规则、保本供货价与目标底价二分法、防重复计算、可直接运行的 `scripts/temu_pricing_calculator.py`。用户给商品问"Temu能不能做/核价多少/利润多少"时用 |
+| [13-temu-pricing.md](references/13-temu-pricing.md) | **Temu核价与利润核算**：全托管以核定供货价为唯一收入（禁止前台×45%倒推）、六项报价法与全网比价锚点、六大费用组完整成本、保本供货价二分法、半托管规则、可直接运行的 `scripts/temu_pricing_calculator.py`。用户给商品问"Temu能不能做/核价多少/利润多少"时用 |
 | [14-monthly-profit-target.md](references/14-monthly-profit-target.md) | **本金→月利润→目标缺口标准交付**：单套贡献→本金分配→备货/广告双约束→三档转化→达标率/缺口%/需增长倍数→加本金与锁死本金两条反推路径，配套 `scripts/monthly_profit_target.py`。用户给"商品+本金+平台+目标月利润"时必用 |
 | [15-system-blueprint.md](references/15-system-blueprint.md) | **v4.1 工程化作业体系**：G0–G6 七道门、结论四词、修正公式、评分卡 v2、证据血缘与快照、VOC schema、竞品属性矩阵、IP SOP、ADR/实验卡/回填校准、22 项自检。每次选品交付前必读 |
 | [16-open-source-benchmark.md](references/16-open-source-benchmark.md) | **开源选品项目对标与增量吸收**：4 个核心项目原文核验、三源功能验证、VOC 七字段与服务风险阈值、HPI 5D 全排序与 1688 诱饵价修正、需求海市蜃楼校验、工具地图与拒绝项。需要补方法论或复核外部做法时用 |
