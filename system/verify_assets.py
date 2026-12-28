@@ -173,6 +173,15 @@ def main():
         diff = sorted((set(cur) ^ set(old)) | {k for k in set(cur) & set(old) if cur[k] != old[k]})
         ck("隔离基线一致（0 写入）", not diff, "差异 %d 项: %s" % (len(diff), ", ".join(diff[:4])))
 
+    # 9 全托管核价口径防回潮：收入必须是核定供货价，禁止前台×45%反推
+    f6 = open(os.path.join(SYS, "formulas.md"), encoding="utf-8").read()
+    r13 = open(os.path.join(SKILL, "references", "13-temu-pricing.md"), encoding="utf-8").read()
+    calc = open(os.path.join(SKILL, "scripts", "temu_pricing_calculator.py"), encoding="utf-8").read()
+    ok_caliber = ("核定供货价" in f6 and "禁止用于反推供货价" in f6 and
+                  "禁止用前台价乘 45%" in r13 and "supply_price_cny" in calc and
+                  "待补核定供货价" in calc)
+    ck("全托管核价以核定供货价为输入", ok_caliber, "废止前台×45%反推")
+
     print("\n合计 %d/%d 通过" % (sum(1 for _, ok, _ in CHECKS if ok), len(CHECKS)))
     return 0 if all(ok for _, ok, _ in CHECKS) else 1
 
