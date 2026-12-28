@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
-"""资产自检：版本号唯一、HTML 闭合、章节顺序、脚本清单、三处 MD5、JSON 有效、测试通过。
+"""资产自检：版本号唯一、HTML 闭合、章节顺序、脚本清单、四处 MD5、JSON 有效、测试通过、隔离基线。
 用法：python system/verify_assets.py
+刷新基线（仅在明确授权体系维护时）：python system/verify_assets.py --refresh-baseline
 """
 import os, re, json, hashlib, subprocess, sys
 
-BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE = r"C:\Users\Mayn\WorkBuddy\2026-12-21-10-09-24"
 SYS = os.path.join(BASE, "system")
 SKILL = r"C:\Users\Mayn\.workbuddy\skills\ecom-product-selection-ops"
 REPO = os.path.join(BASE, "ecom-product-selection-ops-repo")
@@ -21,7 +22,52 @@ def md5(p):
     return hashlib.md5(open(p, "rb").read()).hexdigest().upper() if os.path.exists(p) else None
 
 
+def sha256(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+htmls = ["电商运营学习手册.html", "选品能力与技能沉淀_考核包.html", "证据与决策台账.html"]
+BASELINE = os.path.join(SYS, "isolation_baseline.json")
+
+
+def protected_files():
+    """受保护底层文件清单：路径标记 -> SHA256；不含个人桌面与历史快照。"""
+    out = {}
+    for tag, root in (("SKILL", SKILL), ("SYS", SYS), ("REPO", REPO)):
+        for dp, dn, fn in os.walk(root):
+            if ".git" in dp or "snapshots" in dp:
+                continue
+            for f in sorted(fn):
+                p = os.path.join(dp, f)
+                if p == BASELINE:
+                    continue
+                rel = os.path.relpath(p, root).replace(os.sep, "/")
+                out["%s:%s" % (tag, rel)] = sha256(p)
+    for name in htmls:
+        p = os.path.join(BASE, name)
+        if os.path.exists(p):
+            out["BASE:" + name] = sha256(p)
+    return out
+
+
 def main():
+    if "--refresh-baseline" in sys.argv:
+        data = {
+            "version": VER,
+            "purpose": "选品/核价隔离基线：仅含底层路径与SHA256，不含任何具体商品数据",
+            "scope": "SKILL / SYS(不含 snapshots 与基线自身) / REPO / BASE 三份 HTML",
+            "file_count": len(protected_files()),
+            "files": protected_files(),
+        }
+        with open(BASELINE, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2, sort_keys=True)
+        print("BASELINE REFRESHED: %s (%d files)" % (BASELINE, data["file_count"]))
+        return 0
+
     # 1 JSON 有效
     for f in ("rules.json", "evidence_ledger.json", "cases.json", "decisions.json", "changelog.json"):
         try:
@@ -31,7 +77,6 @@ def main():
             ck("JSON 有效 " + f, False, str(e))
 
     # 2 三份 HTML
-    htmls = ["电商运营学习手册.html", "选品能力与技能沉淀_考核包.html", "证据与决策台账.html"]
     for name in htmls:
         p = os.path.join(BASE, name)
         s = open(p, encoding="utf-8").read()
@@ -45,9 +90,9 @@ def main():
     ck("v3.x 铁律已迁回正文", all(k in h for k in ("放行三关", "保底预期值", "F_norm", "可做·小单测款", "待补证据", "evidence_id")))
     ck("禁用词表已统一", "<td><b>谨慎可做</b></td>" not in h and "<td><b>TEST_ONLY</b></td>" not in h and "可做·放量" in h)
 
-    # 3 三处手册 MD5 一致
+    # 3 四处手册 MD5 一致（工作区 / 技能包 / 仓库镜像 / 仓库根，不含个人桌面副本）
     targets = [os.path.join(BASE, htmls[0]), os.path.join(SKILL, "assets", htmls[0]),
-               os.path.join(REPO, "assets", htmls[0]), os.path.join(BASE, "Desktop") if False else r"C:\Users\Mayn\Desktop\电商运营学习手册.html"]
+               os.path.join(REPO, "assets", htmls[0]), os.path.join(REPO, htmls[0])]
     digests = [md5(p) for p in targets]
     ck("手册四处 MD5 一致", all(d and d == digests[0] for d in digests), " ".join(str(d)[:8] for d in digests))
 
@@ -117,6 +162,16 @@ def main():
     for name in htmls:
         scan_file(os.path.join(BASE, name))
     ck("底层无具体商品残留", not hits, "; ".join(hits[:6]))
+
+    # 8 隔离基线一致（底层任何写入、新增或缺失都会触发 FAIL）
+    if not os.path.exists(BASELINE):
+        ck("隔离基线一致（0 写入）", False, "基线文件缺失，需 --refresh-baseline")
+    else:
+        base_data = json.load(open(BASELINE, encoding="utf-8"))
+        cur = protected_files()
+        old = base_data.get("files", {})
+        diff = sorted((set(cur) ^ set(old)) | {k for k in set(cur) & set(old) if cur[k] != old[k]})
+        ck("隔离基线一致（0 写入）", not diff, "差异 %d 项: %s" % (len(diff), ", ".join(diff[:4])))
 
     print("\n合计 %d/%d 通过" % (sum(1 for _, ok, _ in CHECKS if ok), len(CHECKS)))
     return 0 if all(ok for _, ok, _ in CHECKS) else 1
