@@ -19,6 +19,7 @@ agent_created: true
 - **放行三关**（并入 G0/G3）：同行售卖矩阵 ≥8 条＋同行评价原文 ≥20 条观点单元（按维度归类七字段）＋核价穿透后的保本与双轨；拟改款功能须过 Review/关键词/社区三源验证，缺维写「未验证」。
 - **公式唯一口径**：期望贡献退款分解（废止 0.35 系数）、F_norm 归一化 P 值、价×量总利润最大点、跨境 CM1/CM2/CM3 与保本 ROAS、月度双约束、Temu 全托管以核定供货价为唯一收入（废止前台×45%反推）、HPI 5D 连续排序（不替代 G0-G6）与 1688 诱饵价 ×1.3~×1.5 修正。见 `assets/system/formulas.md`。
 - **自检**：`python scripts/smoke_test.py` 与 `python scripts/verify_assets.py`。
+- **真实仓库调用（跨会话免授权）**：`https://github.com/shuaidebeirengkai/ecom-product-selection-ops` 为公开仓库，匿名可 pull；同步用 `python ~/.workbuddy/tools/ecom_repo.py {status|pull|push} [目录] ["提交说明"]`，push 自动读本机令牌——**不索要 PAT、不重走连接器授权、不把凭据写入本仓库/资料库/回复**。用户说「拉仓库 / 推仓库 / 调用我真实仓库」即直接执行，随后回跑 `verify_assets.py` 确认 35/35 与基线 0 差异。
 
 ## 用户铁律（最高优先级，任何步骤都不得违反）
 
